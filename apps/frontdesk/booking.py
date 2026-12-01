@@ -70,7 +70,7 @@ def check_dates(arrival: date, departure: date) -> str | None:
 
 def deposit_for(total: Decimal) -> Decimal:
     pct = HotelSettings.load().booking_deposit_percent
-    return (total * pct / Decimal("100")).quantize(Decimal("0.01"), ROUND_HALF_UP) if pct else Decimal("0.00")
+    return (total * pct / Decimal(100)).quantize(Decimal("0.01"), ROUND_HALF_UP) if pct else Decimal("0.00")
 
 
 def create_online_booking(

@@ -486,7 +486,7 @@ class HotelSettings(models.Model):
     def save(self, *args, **kwargs):
         self.pk = 1
         if self.tax_status != self.TaxStatus.VAT:
-            self.vat_rate = Decimal("0")
+            self.vat_rate = Decimal(0)
         if self.tax_status == self.TaxStatus.NONE:
             self.fiscal_enabled = False  # fiscalization is for registered businesses only
         super().save(*args, **kwargs)
@@ -520,7 +520,7 @@ class HotelSettings(models.Model):
     @property
     def vat_fraction(self) -> Decimal:
         """Share of a VAT-inclusive price that is VAT, e.g. 20% → 1/6."""
-        return self.vat_rate / (Decimal("100") + self.vat_rate) if self.charges_vat else Decimal("0")
+        return self.vat_rate / (Decimal(100) + self.vat_rate) if self.charges_vat else Decimal(0)
 
     @property
     def summary_recipients(self) -> list[str]:

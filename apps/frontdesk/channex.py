@@ -119,7 +119,7 @@ class Client:
 def _runs(days: list[date], values: list) -> list[tuple[date, date, object]]:
     """Group consecutive days with the same value: [(from, to, value), ...] (to is inclusive)."""
     out: list[tuple[date, date, object]] = []
-    for d, v in zip(days, values):
+    for d, v in zip(days, values, strict=True):
         if out and out[-1][2] == v and out[-1][1] + timedelta(days=1) == d:
             out[-1] = (out[-1][0], d, v)
         else:
@@ -161,7 +161,7 @@ def build_ari(start: date | None = None, days: int | None = None) -> tuple[list[
             )
         if rt.channex_rate_plan_id:
             q = quote(rt, start, start + timedelta(days=days))
-            pairs = [(f"{p:.2f}", m) for p, m in zip(q.nightly, q.night_min_stay)]
+            pairs = [(f"{p:.2f}", m) for p, m in zip(q.nightly, q.night_min_stay, strict=True)]
             for a, b, (rate, min_stay) in _runs(dates, pairs):
                 restrictions.append(
                     {

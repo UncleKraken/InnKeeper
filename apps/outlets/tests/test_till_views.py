@@ -114,7 +114,7 @@ class PaymentTests(TillTestCase):
         order.refresh_from_db()
         self.assertFalse(order.is_open)
         p = order.payments.get()
-        self.assertEqual((p.amount, p.tendered, p.change), (Decimal("11.00"), Decimal("20"), Decimal("9.00")))
+        self.assertEqual((p.amount, p.tendered, p.change), (Decimal("11.00"), Decimal(20), Decimal("9.00")))
         self.assertContains(self.client.get(r["Location"]), "9.00")
 
     def test_double_tap_does_not_take_the_money_twice(self):
@@ -141,7 +141,7 @@ class PaymentTests(TillTestCase):
         self.add(order, self.dish)
         self.settle(order, how="cash", tendered="12", keep_change="1")
         p = order.payments.get()
-        self.assertEqual(p.tip, Decimal("1"))
+        self.assertEqual(p.tip, Decimal(1))
 
     def test_bad_amount_and_no_method_are_refused(self):
         order = self.open_order()

@@ -34,7 +34,7 @@ def build(day: date) -> dict:
     week_ago = week_ago or ZERO
     change = None
     if week_ago:
-        change = ((s["revenue"] - week_ago) / week_ago * 100).quantize(Decimal("1"))
+        change = ((s["revenue"] - week_ago) / week_ago * 100).quantize(Decimal(1))
     top = (
         OrderLine.objects.filter(order__status=Order.Status.CLOSED, order__closed_at__gte=since, order__closed_at__lt=until)
         .values("name")

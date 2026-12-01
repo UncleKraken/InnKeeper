@@ -30,7 +30,7 @@ class SeasonPricingTests(HotelTestCase):
             room_type=self.double,
             start_date=d + timedelta(days=3),
             end_date=d + timedelta(days=3),
-            rate=Decimal("150"),
+            rate=Decimal(150),
             min_nights=2,
         )
         q = quote(self.double, d, d + timedelta(days=5))

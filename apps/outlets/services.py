@@ -54,7 +54,7 @@ def add_item(
         raise BusinessError(_("%(item)s is not available.") % {"item": item.name})
     chosen = _chosen_options(item, option_ids or [])
     rule = rule_for(item)
-    unit_price = adjust(item.price + sum((o.price_change for o in chosen), Decimal("0")), rule)
+    unit_price = adjust(item.price + sum((o.price_change for o in chosen), Decimal(0)), rule)
     name = item.name
     if chosen:
         name = f"{item.name} · {', '.join(o.name for o in chosen)}"[:120]
@@ -162,7 +162,7 @@ def _fit_discount(order: Order, user) -> None:
     allowed = subtotal
     if not getattr(user, "is_manager", False):
         limit = HotelSettings.load().max_staff_discount
-        allowed = min(allowed, (subtotal * limit / Decimal("100")).quantize(Decimal("0.01")))
+        allowed = min(allowed, (subtotal * limit / Decimal(100)).quantize(Decimal("0.01")))
     if order.discount > allowed:
         audit(user, "order.discount", _("#%(n)s: %(d)s → %(a)s (items removed)") % {"n": order.number, "d": order.discount, "a": allowed}, order)
         order.discount = allowed
@@ -240,8 +240,8 @@ def set_discount(
     _require_open(order)
     subtotal = order.subtotal
     if percent is not None:
-        amount = (subtotal * percent / Decimal("100")).quantize(Decimal("0.01"))
-    amount = (amount or Decimal("0")).quantize(Decimal("0.01"))
+        amount = (subtotal * percent / Decimal(100)).quantize(Decimal("0.01"))
+    amount = (amount or Decimal(0)).quantize(Decimal("0.01"))
     if amount < 0 or amount > subtotal:
         raise BusinessError(_("The discount must be between 0 and the bill total."))
     if not user.is_manager and amount > 0:
@@ -287,7 +287,7 @@ def pay_order(
             kind=Charge.Kind.OUTLET,
             description=f"{order.outlet} – {order.display_name}",
             quantity=1,
-            unit_price=Decimal("0"),
+            unit_price=Decimal(0),
             created_by=user,
         )
         _close(order, Order.Settlement.PAID, user)
@@ -301,7 +301,7 @@ def pay_order(
 
         voucher = loyalty.find_voucher(voucher_code, lock=True)
         if amount is None:
-            amount = min(remaining, max(voucher.balance, Decimal("0")))
+            amount = min(remaining, max(voucher.balance, Decimal(0)))
             if amount <= 0:
                 loyalty.check_spend(voucher, Decimal("0.01"))  # explains why (used up, expired, voided)
     if amount is None:
@@ -334,7 +334,7 @@ def pay_order(
     check_payment(order, method, order.total)
     if voucher is not None:
         loyalty.check_spend(voucher, amount)
-        reference, tip, tendered = voucher.code, Decimal("0"), None
+        reference, tip, tendered = voucher.code, Decimal(0), None
     payment = Payment.objects.create(
         order=order,
         amount=amount,

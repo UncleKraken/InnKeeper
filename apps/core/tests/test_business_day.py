@@ -59,8 +59,8 @@ class BusinessDayTests(HotelTestCase):
         order = self.sell(at(9, 22, 0))
         with mock.patch("django.utils.timezone.now", return_value=at(10, 1, 0)):
             pos.void_receipt(order, user=self.manager, reason="wrong table")
-        self.assertEqual(day_summary(FRIDAY)["cash"], Decimal("0"))
-        self.assertEqual(day_summary(date(2026, 10, 10))["cash"], Decimal("0"))
+        self.assertEqual(day_summary(FRIDAY)["cash"], Decimal(0))
+        self.assertEqual(day_summary(date(2026, 10, 10))["cash"], Decimal(0))
 
     def test_without_a_cut_off_the_calendar_day_counts(self):
         order = self.sell(at(10, 1, 30))

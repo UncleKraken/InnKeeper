@@ -228,10 +228,10 @@ def overview(request):
         if results is None:
             with ThreadPoolExecutor(max_workers=min(8, len(members))) as pool:
                 results = list(pool.map(fetch, members))  # network only: no database work in the threads
-            ok = [m.pk for m, d in zip(members, results) if "error" not in d]
+            ok = [m.pk for m, d in zip(members, results, strict=True) if "error" not in d]
             GroupMember.objects.filter(pk__in=ok).update(last_ok_at=timezone.now())
             cache.set(key, results, 60)
-        cards += [{"member": m, "data": d, "here": False} for m, d in zip(members, results)]
+        cards += [{"member": m, "data": d, "here": False} for m, d in zip(members, results, strict=True)]
     totals = {}
     for c in cards:
         d = c["data"]
@@ -256,8 +256,7 @@ class MemberForm(StyledFormMixin, forms.ModelForm):
 
     def clean_url(self):
         url = self.cleaned_data["url"].strip().rstrip("/")
-        if url.endswith("/group/summary"):
-            url = url[: -len("/group/summary")]
+        url = url.removesuffix("/group/summary")
         return url
 
 
@@ -318,7 +317,7 @@ def month_report(request):
         path = f"/group/month/?month={quote(month)}"
         with ThreadPoolExecutor(max_workers=min(8, len(members))) as pool:
             results = list(pool.map(lambda m: fetch(m, path, MONTH_MONEY, "sales"), members))
-        columns += [{"name": m.name, "data": d, "here": False} for m, d in zip(members, results)]
+        columns += [{"name": m.name, "data": d, "here": False} for m, d in zip(members, results, strict=True)]
     ok = [c["data"] for c in columns if "error" not in c["data"]]
     for d in ok:
         d["occupancy"] = (d.get("rooms") or {}).get("occupancy")

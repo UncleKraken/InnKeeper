@@ -10,9 +10,9 @@ PIN sign-in on a shared till stays as it is: PINs only work on the business's ow
 """
 
 import base64
-import re
 import hashlib
 import hmac
+import re
 import secrets
 import struct
 import time

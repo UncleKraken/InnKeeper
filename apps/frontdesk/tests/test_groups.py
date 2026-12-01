@@ -39,8 +39,8 @@ class GroupTests(HotelTestCase):
         self.assertEqual(Reservation.objects.count(), 1)
 
     def test_group_rate_overrides_price_list(self):
-        group = self.make_group(rate=Decimal("60"))
-        self.assertEqual({r.rate for r in group.reservations.all()}, {Decimal("60")})
+        group = self.make_group(rate=Decimal(60))
+        self.assertEqual({r.rate for r in group.reservations.all()}, {Decimal(60)})
 
     def test_shared_bill_collects_other_rooms_at_check_out(self):
         group = self.make_group()
@@ -48,12 +48,12 @@ class GroupTests(HotelTestCase):
         for r in (main, other):
             services.check_in(r, self.reception)
         services.add_charge(
-            other.folio, description="Minibar", quantity=1, unit_price=Decimal("7"), user=self.reception
+            other.folio, description="Minibar", quantity=1, unit_price=Decimal(7), user=self.reception
         )
         group_check_out(other, self.reception)  # the other room leaves without paying
         other.refresh_from_db()
         self.assertEqual(other.status, Reservation.Status.CHECKED_OUT)
-        self.assertEqual(other.folio.balance, Decimal("0"))
+        self.assertEqual(other.folio.balance, Decimal(0))
         self.assertEqual(other.folio.status, Folio.Status.CLOSED)
         main.folio.refresh_from_db()
         self.assertEqual(main.folio.balance, Decimal("87.00"))  # 1 night + minibar of the other room
@@ -61,11 +61,11 @@ class GroupTests(HotelTestCase):
             group_check_out(main, self.reception)  # the payer must settle
         main.folio.refresh_from_db()
         self.assertEqual(main.folio.balance, Decimal("87.00"))  # the refused check-out left nothing behind
-        services.add_payment(main.folio, amount=Decimal("167"), method="card", user=self.reception)
+        services.add_payment(main.folio, amount=Decimal(167), method="card", user=self.reception)
         group_check_out(main, self.reception)
         main.refresh_from_db()
         self.assertEqual(main.status, Reservation.Status.CHECKED_OUT)
-        self.assertEqual((main.folio.balance, main.folio.status), (Decimal("0"), Folio.Status.CLOSED))
+        self.assertEqual((main.folio.balance, main.folio.status), (Decimal(0), Folio.Status.CLOSED))
         # Each stay was charged its own night exactly once.
         self.assertEqual((main.accommodation_nights_posted(), other.accommodation_nights_posted()), (1, 1))
 
@@ -101,7 +101,7 @@ class GroupTests(HotelTestCase):
         self.client.post(reverse("frontdesk:group_action", args=[group.pk]), {"action": "check_in"})
         self.assertEqual(group.reservations.filter(status="checked_in").count(), 2)
         self.client.post(reverse("frontdesk:group_action", args=[group.pk]), {"action": "move_bills"})
-        self.assertEqual(group.master.folio.balance, Decimal("0"))  # nothing posted yet
+        self.assertEqual(group.master.folio.balance, Decimal(0))  # nothing posted yet
         # The single check-out button also understands groups.
         other = group.reservations.exclude(pk=group.master_id).get()
         self.client.post(reverse("frontdesk:check_out", args=[other.pk]))

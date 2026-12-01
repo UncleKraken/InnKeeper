@@ -68,11 +68,11 @@ def _payments(rows: list[tuple[str, Decimal]], total: Decimal) -> tuple[str, lis
     by_type: dict[str, Decimal] = {}
     for method, amount in rows:
         t = cis.PAY_TYPES.get(method, "OTHER")
-        by_type[t] = by_type.get(t, Decimal("0")) + amount
+        by_type[t] = by_type.get(t, Decimal(0)) + amount
     by_type = {k: v for k, v in by_type.items() if v > 0}
-    paid = sum(by_type.values(), Decimal("0"))
+    paid = sum(by_type.values(), Decimal(0))
     if paid < total:
-        by_type["ACCOUNT"] = by_type.get("ACCOUNT", Decimal("0")) + (total - paid)  # unpaid: on account
+        by_type["ACCOUNT"] = by_type.get("ACCOUNT", Decimal(0)) + (total - paid)  # unpaid: on account
     elif paid > total and by_type:
         biggest = max(by_type, key=by_type.get)
         by_type[biggest] -= paid - total
@@ -550,7 +550,7 @@ def fiscalize_order(order, user) -> FiscalDocument | None:
     target = _order_target(order)
     if not lines_qs or target <= 0:
         return None  # nothing paid (e.g. fully discounted)
-    factor = (target / order.subtotal) if order.subtotal else Decimal("1")
+    factor = (target / order.subtotal) if order.subtotal else Decimal(1)
     vat = _vat(hs)
     lines = [
         {

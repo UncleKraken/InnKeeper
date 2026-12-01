@@ -184,10 +184,10 @@ class FatureCompanyTests(FatureTestCase):
 
 class FatureCashTests(FatureTestCase):
     def test_opening_cash_is_reported_other_moves_are_explained(self):
-        dep = services.register_cash("tcr1", CashDeposit.Operation.INITIAL, Decimal("50"), self.manager)
+        dep = services.register_cash("tcr1", CashDeposit.Operation.INITIAL, Decimal(50), self.manager)
         self.assertEqual(dep.status, "registered")
         self.assertEqual(self.fake.calls[-1], ("/cash-register/open-balance", {"balance": 50.0}))
-        dep = services.register_cash("tcr1", CashDeposit.Operation.WITHDRAW, Decimal("10"), self.manager)
+        dep = services.register_cash("tcr1", CashDeposit.Operation.WITHDRAW, Decimal(10), self.manager)
         self.assertEqual(dep.status, "failed")
         self.assertIn("fature.al", dep.last_error)
 

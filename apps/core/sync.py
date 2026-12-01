@@ -246,7 +246,7 @@ def suggestions() -> list[tuple[str, str]]:
             for i, letter in enumerate(string.ascii_uppercase):
                 if mask & (1 << i) and ctypes.windll.kernel32.GetDriveTypeW(f"{letter}:\\") in (2, 4):  # removable, network
                     found.append((_("Drive %(d)s:") % {"d": letter}, f"{letter}:\\InnKeeper"))
-        except Exception:
+        except Exception:  # noqa: S110 - listing drives is only a suggestion; the folder can be typed
             pass
     seen, unique = set(), []
     for label, path in found:

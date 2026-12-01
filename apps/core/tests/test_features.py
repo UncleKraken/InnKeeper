@@ -127,12 +127,12 @@ class PosUpgradeTests(HotelTestCase):
 
     def test_split_and_mixed_payments_close_the_bill_once_paid(self):
         order = self.order_with(self.dish, self.dish)  # 22.00
-        pos.pay_order(order, method="cash", amount=Decimal("10"), tendered=Decimal("20"), user=self.waiter)
+        pos.pay_order(order, method="cash", amount=Decimal(10), tendered=Decimal(20), user=self.waiter)
         order.refresh_from_db()
         self.assertTrue(order.is_open)
         self.assertEqual(order.remaining, Decimal("12.00"))
         with self.assertRaises(BusinessError):
-            pos.pay_order(order, method="card", amount=Decimal("15"), user=self.waiter)
+            pos.pay_order(order, method="card", amount=Decimal(15), user=self.waiter)
         pos.pay_order(order, method="card", user=self.waiter)
         order.refresh_from_db()
         self.assertEqual(order.status, Order.Status.CLOSED)
@@ -153,18 +153,18 @@ class PosUpgradeTests(HotelTestCase):
     def test_discount_limits_for_staff(self):
         order = self.order_with(self.dish)
         with self.assertRaises(BusinessError):
-            pos.set_discount(order, user=self.waiter, percent=Decimal("10"), reason="friend")
+            pos.set_discount(order, user=self.waiter, percent=Decimal(10), reason="friend")
         hs = HotelSettings.load()
         hs.max_staff_discount = 10
         hs.save()
-        pos.set_discount(order, user=self.waiter, percent=Decimal("10"), reason="regular")
+        pos.set_discount(order, user=self.waiter, percent=Decimal(10), reason="regular")
         order.refresh_from_db()
         self.assertEqual(order.total, Decimal("9.90"))
         with self.assertRaises(BusinessError):
-            pos.set_discount(order, user=self.waiter, percent=Decimal("50"), reason="x")
-        pos.set_discount(order, user=self.manager, percent=Decimal("50"), reason="complaint")
+            pos.set_discount(order, user=self.waiter, percent=Decimal(50), reason="x")
+        pos.set_discount(order, user=self.manager, percent=Decimal(50), reason="complaint")
         with self.assertRaises(BusinessError):
-            pos.set_discount(order, user=self.manager, amount=Decimal("1"), reason="")
+            pos.set_discount(order, user=self.manager, amount=Decimal(1), reason="")
 
     def test_move_and_merge(self):
         t2 = Table.objects.create(outlet=self.restaurant, name="2")
@@ -203,7 +203,7 @@ class InvoiceNumberTests(HotelTestCase):
     def test_settled_folio_gets_invoice_number(self):
         res = self.make_reservation(start=-1, nights=1, status=Reservation.Status.CHECKED_IN)
         fd.post_accommodation(res, self.reception)
-        fd.add_payment(res.folio, amount=Decimal("80"), method="card", user=self.reception)
+        fd.add_payment(res.folio, amount=Decimal(80), method="card", user=self.reception)
         fd.check_out(res, self.reception)
         res.folio.refresh_from_db()
         self.assertRegex(res.folio.invoice_number, r"^\d{4}-\d{6}$")
@@ -222,7 +222,7 @@ class FinanceToolTests(HotelTestCase):
         order = pos.open_order(self.restaurant, table=self.table, user=self.waiter)
         pos.add_item(order, self.dish, user=self.waiter)
         pos.pay_order(order, method="cash", user=self.waiter)  # +11 cash
-        Expense.objects.create(description="Bread", amount=Decimal("3"), method="cash", category="food_drink")
+        Expense.objects.create(description="Bread", amount=Decimal(3), method="cash", category="food_drink")
         self.client.force_login(self.accountant)
         resp = self.client.post(reverse("finance:day_close"), {"opening_float": "50", "counted_cash": "57"})
         self.assertEqual(resp.status_code, 302)
@@ -262,7 +262,7 @@ class MenuTests(HotelTestCase):
 class BackupTests(HotelTestCase):
     def test_full_backup_round_trip(self):
         res = self.make_reservation()
-        fd.add_payment(res.folio, amount=Decimal("20"), method="cash", user=self.reception)
+        fd.add_payment(res.folio, amount=Decimal(20), method="cash", user=self.reception)
         data = backup.export_full()
         counts_before = (
             Reservation.objects.count(),
@@ -308,7 +308,7 @@ class BackupTests(HotelTestCase):
         station = Station.objects.create(name="Bar", printer=printer)
         Category.objects.filter(outlet=self.restaurant).update(station=station)
         SeasonRate.objects.create(
-            name="Peak", room_type=self.double, start_date=self.today, end_date=self.today, rate=Decimal("99")
+            name="Peak", room_type=self.double, start_date=self.today, end_date=self.today, rate=Decimal(99)
         )
         data = backup.export_settings()
         Category.objects.update(station=None)

@@ -17,7 +17,7 @@ from apps.outlets.models import Item, Order, OrderLine
 
 from .models import ZERO, RecipeLine
 
-LOW_MARGIN = Decimal("60")  # food & drink usually aims for 65–75% gross margin
+LOW_MARGIN = Decimal(60)  # food & drink usually aims for 65–75% gross margin
 
 
 def item_costs() -> dict[int, Decimal]:
@@ -49,7 +49,7 @@ def rows(start, end) -> list[dict]:
         cost = costs.get(item.pk, ZERO).quantize(Decimal("0.01"))
         net_price = (item.price * (1 - vat)).quantize(Decimal("0.01"))
         margin = net_price - cost
-        pct = (margin * 100 / net_price).quantize(Decimal("1")) if net_price and has_recipe else None
+        pct = (margin * 100 / net_price).quantize(Decimal(1)) if net_price and has_recipe else None
         qty = s["qty"] if s else 0
         revenue_net = ((s["revenue"] or ZERO) * (1 - vat)).quantize(Decimal("0.01")) if s else ZERO
         profit = (revenue_net - cost * qty).quantize(Decimal("0.01")) if has_recipe else None
@@ -115,7 +115,7 @@ def menu_profit(request):
             "sort": sort,
             "revenue": revenue,
             "profit": profit,
-            "profit_pct": (profit * 100 / revenue).quantize(Decimal("1")) if revenue else None,
+            "profit_pct": (profit * 100 / revenue).quantize(Decimal(1)) if revenue else None,
             "missing": sum(1 for r in data if not r["has_recipe"]),
             "low_count": sum(1 for r in data if r["low"]),
             "low_margin": LOW_MARGIN,

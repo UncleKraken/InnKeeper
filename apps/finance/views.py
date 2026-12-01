@@ -76,7 +76,7 @@ def dashboard(request):
     daily = [
         {"date": start + timedelta(days=i), "amount": per_day.get(start + timedelta(days=i), ZERO)} for i in range(days)
     ]
-    daily_max = max([d["amount"] for d in daily] + [Decimal("1")])
+    daily_max = max([d["amount"] for d in daily] + [Decimal(1)])
 
     by_method = [r for r in payments.values("method").annotate(t=amount).order_by("-t") if r["t"]]
     method_labels = dict(Payment.Method.choices)

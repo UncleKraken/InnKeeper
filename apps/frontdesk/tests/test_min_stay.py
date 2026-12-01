@@ -11,7 +11,7 @@ from apps.frontdesk.models import Reservation, SeasonRate
 class ReceptionMinimumStayTests(HotelTestCase):
     def setUp(self):
         SeasonRate.objects.create(
-            name="Summer", start_date=self.today, end_date=self.today + timedelta(days=30), percent=D("10"), min_nights=3
+            name="Summer", start_date=self.today, end_date=self.today + timedelta(days=30), percent=D(10), min_nights=3
         )
         self.client.login(username="desk", password=PASSWORD)
 

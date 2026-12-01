@@ -19,7 +19,7 @@ class OrderTests(HotelTestCase):
         services.add_item(order, self.dish, user=self.waiter)
         line = services.add_item(order, self.dish, user=self.waiter)
         self.assertEqual(line.quantity, 2)
-        self.dish.price = Decimal("99")
+        self.dish.price = Decimal(99)
         self.dish.save()
         self.assertEqual(order.total, Decimal("22.00"))
 

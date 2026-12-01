@@ -7,8 +7,8 @@ from django.urls import reverse
 
 from apps.core.exceptions import BusinessError
 from apps.core.testing import PASSWORD, HotelTestCase
-from apps.outlets import printing, pricing, services
-from apps.outlets.models import Category, Item, Option, OptionGroup, Printer, PriceRule
+from apps.outlets import pricing, printing, services
+from apps.outlets.models import Category, Item, Option, OptionGroup, PriceRule, Printer
 
 D = Decimal
 TZ = ZoneInfo("Europe/Tirane")

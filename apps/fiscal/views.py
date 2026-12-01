@@ -96,7 +96,7 @@ def cash(request):
     try:
         amount = Decimal(request.POST.get("amount", "").replace(",", "."))
     except InvalidOperation:
-        amount = Decimal("-1")
+        amount = Decimal(-1)
     if op not in CashDeposit.Operation.values or amount < 0:
         messages.error(request, _("Enter an amount of zero or more."))
         return redirect("fiscal:documents")

@@ -4,9 +4,9 @@ from decimal import Decimal
 
 from django.urls import reverse
 
+from apps.accounts.models import Role, User
 from apps.core.exceptions import BusinessError
 from apps.core.testing import PASSWORD, HotelTestCase
-from apps.accounts.models import Role, User
 from apps.outlets import printing, services
 from apps.outlets.models import Category, Item, KitchenTicket, OrderLine, Printer, PrintJob, Station
 
@@ -108,7 +108,7 @@ class KitchenFlowTests(HotelTestCase):
         line.refresh_from_db()
         self.assertEqual((line.quantity, line.sent_quantity), (0, 1))
         self.assertEqual(list(order.active_lines), [])
-        self.assertEqual(order.total, Decimal("0"))
+        self.assertEqual(order.total, Decimal(0))
         ticket.refresh_from_db()
         self.assertEqual(ticket.status, KitchenTicket.Status.CANCELLED)
 

@@ -266,7 +266,7 @@ class Option(models.Model):
     name = models.CharField(_("name"), max_length=60)
     name_en = models.CharField(_("name in English"), max_length=60, blank=True)
     price_change = models.DecimalField(
-        _("price change"), default=Decimal("0"), help_text=_("Added to the price; can be negative."), **MONEY
+        _("price change"), default=Decimal(0), help_text=_("Added to the price; can be negative."), **MONEY
     )
     sort_order = models.PositiveSmallIntegerField(_("order"), default=0)
     is_active = models.BooleanField(_("available"), default=True)
@@ -296,7 +296,7 @@ class PriceRule(models.Model):
         _("price change (%)"),
         max_digits=5,
         decimal_places=1,
-        validators=[MinValueValidator(Decimal("-100")), MaxValueValidator(Decimal("300"))],
+        validators=[MinValueValidator(Decimal(-100)), MaxValueValidator(Decimal(300))],
         help_text=_("For example −20 for a happy hour (cheaper) or 15 for late-night prices (dearer)."),
     )
     days = models.CharField(_("days"), max_length=7, default="0123456")
@@ -517,7 +517,7 @@ class Order(models.Model):
     @property
     def subtotal(self) -> Decimal:
         value = self.lines.aggregate(t=Sum(F("unit_price") * F("quantity")))["t"]
-        return (value or Decimal("0")).quantize(Decimal("0.01"))
+        return (value or Decimal(0)).quantize(Decimal("0.01"))
 
     @property
     def total(self) -> Decimal:
@@ -663,7 +663,7 @@ class GuestRequest(models.Model):
 
     @property
     def total(self) -> Decimal:
-        return sum((Decimal(x.get("price", "0")) * int(x.get("quantity", 1)) for x in self.lines), Decimal("0"))
+        return sum((Decimal(x.get("price", "0")) * int(x.get("quantity", 1)) for x in self.lines), Decimal(0))
 
     @property
     def item_count(self) -> int:

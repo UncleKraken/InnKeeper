@@ -61,7 +61,7 @@ class BreakfastTests(HotelTestCase):
         with self.assertRaises(BusinessError):
             breakfast.undo(served, self.waiter)
         breakfast.undo(served, self.reception)
-        self.assertEqual(res.folio.balance, D("0"))
+        self.assertEqual(res.folio.balance, D(0))
         self.assertFalse(BreakfastServed.objects.exists())
 
     def test_page_for_restaurant_staff_too(self):

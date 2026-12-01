@@ -97,7 +97,7 @@ def floor_plan_save(request, pk):
         # Free all names first so swapping "1" and "2" doesn't hit the unique constraint.
         for pk_ in keep_ids:
             Table.objects.filter(pk=pk_).update(name=f"__tmp_{pk_}")
-        for order, (r, name) in enumerate(zip(rows, names), start=1):
+        for order, (r, name) in enumerate(zip(rows, names, strict=True), start=1):
             t = existing.get(int(r["id"])) if r.get("id") and int(r["id"]) in keep_ids else Table(outlet=outlet)
             t.name = name
             t.seats = _clamp(r.get("seats", 4), 1, 99)

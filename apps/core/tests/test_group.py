@@ -119,7 +119,7 @@ class GroupMonthTests(HotelTestCase):
         hs = HotelSettings.load()
         hs.group_token = "k" * 43
         hs.save()
-        Charge.objects.create(kind="extra", description="x", quantity=1, unit_price=D("100"), business_date=date(2026, 9, 10))
+        Charge.objects.create(kind="extra", description="x", quantity=1, unit_price=D(100), business_date=date(2026, 9, 10))
         self.assertEqual(self.client.get(reverse("core:group_month_shared") + "?month=2026-09").status_code, 403)
         r = self.client.get(reverse("core:group_month_shared") + "?month=2026-09", HTTP_AUTHORIZATION="Bearer " + "k" * 43)
         self.assertEqual(r.json()["sales"], "100.00")

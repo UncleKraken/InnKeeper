@@ -43,7 +43,7 @@ def _value(field, today, now):
     if isinstance(field, (models.CharField, models.TextField, models.SlugField)):
         return ("t" + str(field.name))[: field.max_length or 20]
     if isinstance(field, models.DecimalField):
-        return Decimal("1")
+        return Decimal(1)
     if isinstance(field, (models.IntegerField, models.PositiveIntegerField, models.PositiveSmallIntegerField)):
         return 1
     if isinstance(field, models.BooleanField):
@@ -142,7 +142,7 @@ class NewComputerRestoreTests(TestCase):
             order.save()
         Payment.objects.create(
             folio=folio, amount=Decimal("4.40"), method="cash", tendered=Decimal("4.41"),
-            foreign_currency="ALL", foreign_amount=Decimal("424"), foreign_rate=Decimal("0.0104"),
+            foreign_currency="ALL", foreign_amount=Decimal(424), foreign_rate=Decimal("0.0104"),
         )
         FiscalDocument.objects.create(
             kind=FiscalDocument.Kind.INVOICE, folio=folio, inv_num="1/2026/ab123ab123", inv_ord_num=1,

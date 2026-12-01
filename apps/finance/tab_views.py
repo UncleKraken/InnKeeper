@@ -70,7 +70,7 @@ def accounts(request):
     return render(
         request,
         "finance/accounts.html",
-        {"rows": rows, "q": q, "total": sum((a.current_balance for a in rows), Decimal("0")), "show_closed": show_closed},
+        {"rows": rows, "q": q, "total": sum((a.current_balance for a in rows), Decimal(0)), "show_closed": show_closed},
     )
 
 
@@ -144,7 +144,7 @@ def my_shift(request):
 @any_module("outlets", "frontdesk", "finance")
 def shift_start(request):
     try:
-        tabs.start_shift(request.user, _amount(request.POST.get("opening_float", "0") or "0") or Decimal("0"))
+        tabs.start_shift(request.user, _amount(request.POST.get("opening_float", "0") or "0") or Decimal(0))
         messages.success(request, _("Shift started. Payments you take are counted in it."))
     except BusinessError as e:
         messages.error(request, str(e))

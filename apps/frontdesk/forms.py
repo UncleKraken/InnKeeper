@@ -57,7 +57,7 @@ class ReservationForm(StyledFormMixin, forms.ModelForm):
     rate = forms.DecimalField(
         label=_("Nightly rate"),
         required=False,
-        min_value=Decimal("0"),
+        min_value=Decimal(0),
         decimal_places=2,
         help_text=_("Leave empty to use the price list (room type rate and seasons)."),
     )
@@ -164,7 +164,7 @@ class ReservationForm(StyledFormMixin, forms.ModelForm):
 class ChargeForm(StyledFormMixin, forms.Form):
     description = forms.CharField(label=_("Description"), max_length=200)
     quantity = forms.IntegerField(label=_("Qty"), min_value=1, initial=1)
-    unit_price = forms.DecimalField(label=_("Price"), min_value=Decimal("0"), decimal_places=2)
+    unit_price = forms.DecimalField(label=_("Price"), min_value=Decimal(0), decimal_places=2)
 
 
 class PaymentForm(StyledFormMixin, forms.Form):

@@ -105,12 +105,12 @@ def main() -> int:
     django_setup()
     from django.contrib.auth.hashers import make_password  # noqa: F401  (Django ready)
 
+    # Database first (the launcher would do it too), then a manager and the sample business.
+    from django.core.management import call_command
+
     from apps.accounts.models import Role, User
     from apps.core import remote, sample
     from apps.core.models import HotelSettings, clear_settings_cache
-
-    # Database first (the launcher would do it too), then a manager and the sample business.
-    from django.core.management import call_command
 
     call_command("migrate", interactive=False, verbosity=0)
     manager = User.objects.create_user("manager", password="E2e-long-password-77", role=Role.MANAGER, is_superuser=True)
@@ -135,7 +135,7 @@ def main() -> int:
     downloaded = wait_for(lambda: exe.exists() and exe.stat().st_size > 5_000_000, 240, 3)
     check("Cloudflare's program is downloaded", bool(downloaded), str(exe))
     if downloaded:
-        out = subprocess.run([str(exe), "--version"], capture_output=True, text=True, timeout=60)
+        out = subprocess.run([str(exe), "--version"], capture_output=True, text=True, timeout=60, check=False)
         check("cloudflared runs on Windows", out.returncode == 0, (out.stdout or out.stderr).strip()[:120])
     state = wait_for(lambda: (s := remote.read_status())["state"] in ("error", "running") and s, 120, 3)
     check(
@@ -207,7 +207,7 @@ def main() -> int:
         app.wait(20)
     except subprocess.TimeoutExpired:
         app.kill()
-    left = subprocess.run(["tasklist", "/FI", "IMAGENAME eq cloudflared.exe"], capture_output=True, text=True).stdout
+    left = subprocess.run(["tasklist", "/FI", "IMAGENAME eq cloudflared.exe"], capture_output=True, text=True, check=False).stdout
     check("No cloudflared left running", "cloudflared.exe" not in left, required=False)
     return summary()
 

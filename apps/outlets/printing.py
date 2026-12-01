@@ -21,7 +21,7 @@ from django.utils.translation import pgettext
 
 from apps.core.templatetags.innkeeper import foreign_cash
 
-from .models import PrintJob, Printer
+from .models import Printer, PrintJob
 
 ESC, GS = b"\x1b", b"\x1d"
 CODEPAGE_WPC1252 = 16  # Epson-compatible number for Windows-1252, which covers ë, ç, €.

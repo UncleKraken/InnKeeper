@@ -2,10 +2,9 @@
 
 from urllib.parse import quote
 
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.utils.translation import gettext as _
-
-from django.contrib.auth.decorators import login_required
 
 # Where InnKeeper lives. Change these in one place if the project gets its own domain or support contact.
 WEBSITE = "https://unclekraken.github.io/InnKeeper/"

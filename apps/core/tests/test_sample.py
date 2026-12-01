@@ -1,3 +1,4 @@
+from django.test import TestCase
 from django.urls import reverse
 
 from apps.accounts.models import Role, User
@@ -5,7 +6,6 @@ from apps.core import sample
 from apps.core.models import HotelSettings, clear_settings_cache
 from apps.frontdesk.models import Reservation, Room
 from apps.outlets.models import Order
-from django.test import TestCase
 
 PASSWORD = "a-strong-test-pass-91"
 

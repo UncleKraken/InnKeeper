@@ -333,7 +333,7 @@ def add_payment(folio: Folio, *, amount: Decimal, method: str, reference: str = 
         foreign = currency.drop_odd_change(foreign, amount)
         if foreign["tendered"] < amount:
             raise BusinessError(_("The cash given is less than the amount."))
-    if amount < 0 and not getattr(user, "is_manager", False) and -amount > max(-folio.balance, Decimal("0")):
+    if amount < 0 and not getattr(user, "is_manager", False) and -amount > max(-folio.balance, Decimal(0)):
         # Staff may give back what the guest overpaid; larger refunds need a manager.
         raise BusinessError(
             _("Only a manager can refund more than the guest's credit (%(c)s).") % {"c": f"{max(-folio.balance, 0):.2f}"}

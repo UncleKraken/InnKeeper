@@ -12,7 +12,6 @@ from apps.core.models import HotelSettings, audit
 
 from .models import ZERO, Charge, CustomerAccount, Payment, Shift
 
-
 # ---------- Customer accounts ----------
 
 
@@ -51,7 +50,7 @@ def statement(account: CustomerAccount) -> list[dict]:
 
 
 def accounts_with_balances(qs=None) -> list[CustomerAccount]:
-    accounts = list((qs if qs is not None else CustomerAccount.objects.all()))
+    accounts = list(qs if qs is not None else CustomerAccount.objects.all())
     owed = {
         r["account"]: r["t"]
         for r in Charge.objects.filter(account__in=accounts, voided=False).values("account").annotate(t=Sum("amount"))

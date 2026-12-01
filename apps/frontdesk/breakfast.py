@@ -35,8 +35,8 @@ def guests_for(day: date) -> list[Reservation]:
 @transaction.atomic
 def serve(reservation: Reservation, day: date, guests: int, user) -> BreakfastServed:
     """Mark a room's breakfast as served; charge it to the bill if it isn't included."""
-    from apps.frontdesk import services as fd
     from apps.finance.models import Folio
+    from apps.frontdesk import services as fd
 
     if guests < 1 or guests > 20:
         raise BusinessError(_("Enter how many had breakfast."))

@@ -18,7 +18,7 @@ class PurchaseOrderTests(HotelTestCase):
         self.client.login(username="boss", password=PASSWORD)
 
     def test_suggested_quantities(self):
-        self.assertEqual(purchasing.suggested_quantity(self.beer), Decimal("38"))  # back to 48
+        self.assertEqual(purchasing.suggested_quantity(self.beer), Decimal(38))  # back to 48
         self.assertEqual(purchasing.suggested_quantity(self.flour), Decimal("8.8"))
 
     def test_low_stock_makes_one_draft_per_supplier_once(self):
@@ -55,7 +55,7 @@ class PurchaseOrderTests(HotelTestCase):
         )
         po.refresh_from_db()
         self.beer.refresh_from_db()
-        self.assertEqual((po.status, self.beer.on_hand), ("received", Decimal("58")))
+        self.assertEqual((po.status, self.beer.on_hand), ("received", Decimal(58)))
         self.assertIsNotNone(po.delivery)
         self.assertEqual(self.client.get(reverse("inventory:order_detail", args=[po.pk])).status_code, 200)
 

@@ -248,8 +248,8 @@ def group_detail(request, pk):
         {
             "group": group,
             "members": members,
-            "total": sum((r.estimated_total for r in active), Decimal("0")),
-            "balance": sum((r.folio.balance for r in active if hasattr(r, "folio")), Decimal("0")),
+            "total": sum((r.estimated_total for r in active), Decimal(0)),
+            "balance": sum((r.folio.balance for r in active if hasattr(r, "folio")), Decimal(0)),
             "can_check_in": [r for r in members if r.status == Reservation.Status.BOOKED and r.arrival <= today],
             "in_house": [r for r in members if r.status == Reservation.Status.CHECKED_IN],
             "booked": [r for r in members if r.status == Reservation.Status.BOOKED],

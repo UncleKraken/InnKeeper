@@ -128,7 +128,7 @@ def _parse_cart(outlet: Outlet, raw: str) -> list[dict]:
         if not 1 <= quantity <= MAX_QUANTITY:
             raise BusinessError(_("That is a lot at once. Please ask our staff."))
         chosen = pos._chosen_options(item, options)
-        price = item.price + sum((o.price_change for o in chosen), Decimal("0"))
+        price = item.price + sum((o.price_change for o in chosen), Decimal(0))
         lines.append(
             {
                 "item": item.pk,

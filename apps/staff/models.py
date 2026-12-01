@@ -62,7 +62,7 @@ class EmployeeProfile(models.Model):
     end_date = models.DateField(_("left on"), null=True, blank=True)
     weekly_hours = models.DecimalField(
         _("contract hours per week"), null=True, blank=True, max_digits=5, decimal_places=1,
-        validators=[MinValueValidator(Decimal("0"))],
+        validators=[MinValueValidator(Decimal(0))],
     )
     date_of_birth = models.DateField(_("date of birth"), null=True, blank=True)
     personal_id = models.CharField(_("personal ID number (NID)"), max_length=30, blank=True)
@@ -71,7 +71,7 @@ class EmployeeProfile(models.Model):
         _("emergency contact"), max_length=120, blank=True, help_text=_("Name and phone number.")
     )
     pay_type = models.CharField(_("pay"), max_length=10, choices=Pay.choices, blank=True, default="")
-    pay_rate = models.DecimalField(_("amount"), null=True, blank=True, validators=[MinValueValidator(Decimal("0"))], **MONEY)
+    pay_rate = models.DecimalField(_("amount"), null=True, blank=True, validators=[MinValueValidator(Decimal(0))], **MONEY)
     bank_account = models.CharField(_("bank account (IBAN)"), max_length=40, blank=True)
     leave_days = models.PositiveSmallIntegerField(
         _("paid leave days a year"), default=20, help_text=_("Working days. The Labour Code gives at least 4 weeks.")

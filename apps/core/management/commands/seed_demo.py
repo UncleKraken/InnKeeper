@@ -190,16 +190,16 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
 
     types = {
         "SGL": RoomType.objects.create(
-            name="Single", code="SGL", base_rate=Decimal("55"), max_adults=1, max_children=0
+            name="Single", code="SGL", base_rate=Decimal(55), max_adults=1, max_children=0
         ),
         "DBL": RoomType.objects.create(
-            name="Double", code="DBL", base_rate=Decimal("75"), max_adults=2, max_children=1
+            name="Double", code="DBL", base_rate=Decimal(75), max_adults=2, max_children=1
         ),
         "TWN": RoomType.objects.create(
-            name="Twin", code="TWN", base_rate=Decimal("75"), max_adults=2, max_children=1
+            name="Twin", code="TWN", base_rate=Decimal(75), max_adults=2, max_children=1
         ),
         "STE": RoomType.objects.create(
-            name="Suite", code="STE", base_rate=Decimal("140"), max_adults=3, max_children=2
+            name="Suite", code="STE", base_rate=Decimal(140), max_adults=3, max_children=2
         ),
     }
     details = {
@@ -237,14 +237,14 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
         name="Vera / Summer",
         start_date=date(today_year, 6, 15),
         end_date=date(today_year, 9, 15),
-        percent=Decimal("30"),
+        percent=Decimal(30),
         min_nights=2,
     )
     SeasonRate.objects.create(
         name="Fundviti / New Year",
         start_date=date(today_year, 12, 28),
         end_date=date(today_year + 1, 1, 2),
-        percent=Decimal("50"),
+        percent=Decimal(50),
         min_nights=3,
     )
     SeasonRate.objects.create(
@@ -252,7 +252,7 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
         room_type=types["STE"],
         start_date=today + timedelta(days=10),
         end_date=today + timedelta(days=13),
-        rate=Decimal("180"),
+        rate=Decimal(180),
     )
     hotel.booking_enabled = True
     hotel.booking_deposit_percent = 30
@@ -381,7 +381,7 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
         arrival=g_start,
         departure=g_start + timedelta(days=2),
         adults=2,
-        rate=Decimal("70"),
+        rate=Decimal(70),
         company="",
         notes="Dasma të shtunën. Mëngjes i përfshirë.",
         user=users["reception"],
@@ -436,9 +436,9 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
     )
     inv.receive_delivery(
         [
-            inv.DeliveryLine(stock["Birra Korça 0.5L"], Decimal("48"), Decimal("0.85")),
-            inv.DeliveryLine(stock["Coca-Cola 0.33L"], Decimal("48"), Decimal("0.55")),
-            inv.DeliveryLine(stock["Raki rrushi"], Decimal("5"), Decimal("7.00")),
+            inv.DeliveryLine(stock["Birra Korça 0.5L"], Decimal(48), Decimal("0.85")),
+            inv.DeliveryLine(stock["Coca-Cola 0.33L"], Decimal(48), Decimal("0.55")),
+            inv.DeliveryLine(stock["Raki rrushi"], Decimal(5), Decimal("7.00")),
         ],
         user=manager,
         supplier=drinks,
@@ -448,7 +448,7 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
         paid_with="bank_transfer",
     )
     inv.receive_delivery(
-        [inv.DeliveryLine(stock["Kafe në kokrra"], Decimal("3"), Decimal("18.00"))],
+        [inv.DeliveryLine(stock["Kafe në kokrra"], Decimal(3), Decimal("18.00"))],
         user=manager,
         supplier=coffee,
         business_date=today - timedelta(days=5),
@@ -478,7 +478,7 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
         if table_no == 1:
             pos.pay_order(order, method="card", user=users["waiter"])
         else:
-            pos.pay_order(order, method="cash", user=users["waiter"], tendered=Decimal("50"))
+            pos.pay_order(order, method="cash", user=users["waiter"], tendered=Decimal(50))
     order = pos.open_order(bar, table=bar.tables.get(name="2"), user=users["bar"])
     for name in ["Espresso", "Macchiato", "Fresh orange juice"]:
         pos.add_item(order, _item(name), user=users["bar"])
@@ -502,9 +502,9 @@ def create_demo(password: str | None, prefix: str = "") -> dict:
     order = pos.open_order(bar, table=bar.tables.get(name="5"), user=users["bar"])
     pos.add_item(order, _item("Birra Korça 0.5L", category__outlet=outlets["Lobby Bar"]), user=users["bar"], quantity=2)
 
-    inv.record_waste(stock["Birra Korça 0.5L"], Decimal("1"), user=users["bar"], reason="Shishe e thyer")
+    inv.record_waste(stock["Birra Korça 0.5L"], Decimal(1), user=users["bar"], reason="Shishe e thyer")
     inv.apply_count(
-        {stock["Raki rrushi"].pk: Decimal("4.6"), stock["Coca-Cola 0.33L"].pk: Decimal("47")},
+        {stock["Raki rrushi"].pk: Decimal("4.6"), stock["Coca-Cola 0.33L"].pk: Decimal(47)},
         user=manager,
         note="Numërim i barit",
     )
@@ -596,6 +596,6 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS("Demo hotel created."))
         self.stdout.write("Staff accounts (all use the same demo password):")
-        for username, first, last, role in STAFF:
+        for username, _first, _last, role in STAFF:
             self.stdout.write(f"  {username:<13} {role.label}")
         self.stdout.write(self.style.WARNING(f"Password: {password}"))

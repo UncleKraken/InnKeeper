@@ -2,9 +2,9 @@
 
 import base64
 import secrets
-from pathlib import Path
 from datetime import timedelta
 from decimal import Decimal
+from pathlib import Path
 
 from django import forms
 from django.contrib import messages
@@ -72,7 +72,7 @@ class BusinessForm(StyledFormMixin, forms.ModelForm):
         if status == HotelSettings.TaxStatus.VAT and not cleaned.get("vat_rate"):
             self.add_error("vat_rate", _("Enter the VAT rate, or choose “Registered, without VAT”."))
         if status != HotelSettings.TaxStatus.VAT:
-            cleaned["vat_rate"] = Decimal("0")
+            cleaned["vat_rate"] = Decimal(0)
         second = (cleaned.get("second_currency") or "").strip().upper()
         cleaned["second_currency"] = second
         if second:

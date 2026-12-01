@@ -72,10 +72,10 @@ def quote(room_type: RoomType, arrival: date, departure: date) -> Quote:
         if fixed is not None:
             price = fixed.rate
         elif pct is not None:
-            price = room_type.base_rate * (Decimal("100") + pct.percent) / Decimal("100")
+            price = room_type.base_rate * (Decimal(100) + pct.percent) / Decimal(100)
         else:
             price = room_type.base_rate
-        q.nightly.append(max(Decimal("0"), price).quantize(CENT, ROUND_HALF_UP))
+        q.nightly.append(max(Decimal(0), price).quantize(CENT, ROUND_HALF_UP))
         q.min_nights = max([q.min_nights] + [s.min_nights for s in covering])
         q.night_min_stay.append(max([1] + [s.min_nights for s in covering]))
         day += timedelta(days=1)

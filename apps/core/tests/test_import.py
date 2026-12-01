@@ -41,7 +41,7 @@ class ImportTests(HotelTestCase):
         item = StockItem.objects.get(name="Beer 0.5L")
         self.assertEqual(
             (item.on_hand, item.unit, item.group, item.supplier.name),
-            (Decimal("48"), "bottle", "drinks", "Birra Korça"),
+            (Decimal(48), "bottle", "drinks", "Birra Korça"),
         )
         self.assertEqual(item.moves.count(), 1)
 
@@ -111,7 +111,7 @@ class ExcelImportTests(HotelTestCase):
         self.assertContains(page, "Fergese")
         self.assertTrue(page.context["file"].endswith(".xlsx"))
         self.client.post(reverse("core:import_file"), {"kind": "menu", "file": page.context["file"], "confirm": "1"})
-        self.assertTrue(Item.objects.filter(name="Fergese", price=Decimal("9")).exists())
+        self.assertTrue(Item.objects.filter(name="Fergese", price=Decimal(9)).exists())
 
     def test_template_is_a_workbook_that_imports_back(self):
         self.client.login(username="boss", password=PASSWORD)

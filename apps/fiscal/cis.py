@@ -110,21 +110,21 @@ class Line:
         pa = (self.unit_price * self.quantity).quantize(CENT, ROUND_HALF_UP)
         if self.vat_rate is None:
             return {"UPB": self.unit_price, "UPA": self.unit_price, "PB": pa, "PA": pa, "VA": None}
-        factor = Decimal("1") + self.vat_rate / Decimal("100")
+        factor = Decimal(1) + self.vat_rate / Decimal(100)
         pb = (pa / factor).quantize(CENT, ROUND_HALF_UP)
         upb = (self.unit_price / factor).quantize(CENT, ROUND_HALF_UP)
         return {"UPB": upb, "UPA": self.unit_price, "PB": pb, "PA": pa, "VA": pa - pb}
 
 
 def totals(lines: list[Line]) -> dict:
-    out = {"wo_vat": Decimal("0"), "vat": Decimal("0"), "total": Decimal("0"), "taxes": {}}
+    out = {"wo_vat": Decimal(0), "vat": Decimal(0), "total": Decimal(0), "taxes": {}}
     for ln in lines:
         a = ln.amounts()
         out["wo_vat"] += a["PB"]
         out["total"] += a["PA"]
         if a["VA"] is not None:
             out["vat"] += a["VA"]
-            t = out["taxes"].setdefault(ln.vat_rate, {"n": 0, "base": Decimal("0"), "vat": Decimal("0")})
+            t = out["taxes"].setdefault(ln.vat_rate, {"n": 0, "base": Decimal(0), "vat": Decimal(0)})
             t["n"] += 1
             t["base"] += a["PB"]
             t["vat"] += a["VA"]

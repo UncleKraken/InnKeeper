@@ -15,8 +15,8 @@ from django.utils.translation import pgettext_lazy
 from django.views.decorators.http import require_POST
 
 from apps.accounts.permissions import module_required
-from apps.core.crud import CrudCreateView, CrudListView, CrudUpdateView
 from apps.core.businessday import business_date
+from apps.core.crud import CrudCreateView, CrudListView, CrudUpdateView
 from apps.core.exceptions import BusinessError
 from apps.core.forms import StyledFormMixin
 from apps.core.templatetags.innkeeper import money
@@ -357,8 +357,8 @@ def _tip(request, order, tendered=None) -> Decimal:
         amount = _decimal(request.POST.get("amount", "")) or order.remaining
         if tendered and tendered > amount:
             return tendered - amount
-        return Decimal("0")
-    return max(_decimal(request.POST.get("tip", "")) or Decimal("0"), Decimal("0"))
+        return Decimal(0)
+    return max(_decimal(request.POST.get("tip", "")) or Decimal(0), Decimal(0))
 
 
 def _decimal(value) -> Decimal | None:
@@ -523,7 +523,7 @@ def send_order(request, pk):
 def discount(request, pk):
     order = _order_for(request, pk)
     try:
-        value = _decimal(request.POST.get("value", "")) or Decimal("0")
+        value = _decimal(request.POST.get("value", "")) or Decimal(0)
         kind = request.POST.get("kind", "percent")
         services.set_discount(
             order,

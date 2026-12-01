@@ -18,7 +18,7 @@ from apps.core.businessday import business_date
 QTY = {"max_digits": 12, "decimal_places": 3}
 MONEY = {"max_digits": 12, "decimal_places": 2}
 COST = {"max_digits": 12, "decimal_places": 4}
-ZERO = Decimal("0")
+ZERO = Decimal(0)
 
 
 class Supplier(models.Model):

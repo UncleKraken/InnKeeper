@@ -105,8 +105,8 @@ def upcoming_by_table(outlet, now=None, hours: int = 3) -> dict[int, TableBookin
 def minimum_spend_left(order: Order) -> Decimal:
     booking = getattr(order, "booking", None)
     if not booking or not booking.minimum_spend:
-        return Decimal("0")
-    return max(booking.minimum_spend - order.subtotal, Decimal("0"))
+        return Decimal(0)
+    return max(booking.minimum_spend - order.subtotal, Decimal(0))
 
 
 @transaction.atomic

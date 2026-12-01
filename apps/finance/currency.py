@@ -37,7 +37,7 @@ def whole_units(currency: str) -> bool:
 def due_in_second(amount: Decimal, rate: Decimal, currency: str = "") -> Decimal:
     """What the guest must hand over in the second currency to cover `amount` (rounded up to the cent, or to
     a whole unit for currencies such as the lek)."""
-    step = Decimal("1") if whole_units(currency) else CENT
+    step = Decimal(1) if whole_units(currency) else CENT
     return (Decimal(amount) / Decimal(rate)).quantize(step, rounding=ROUND_UP).quantize(CENT)
 
 

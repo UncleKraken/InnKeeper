@@ -98,7 +98,7 @@ class TouristTaxTests(HotelTestCase):
         res = self.stay(nights=1)
         services.post_accommodation(res, self.reception, self.today)
         self.taxes(res).update(voided=True, voided_at=timezone.now())
-        self.assertEqual(tourist_tax.report(self.today.replace(day=1), self.today)["total"], D("0"))
+        self.assertEqual(tourist_tax.report(self.today.replace(day=1), self.today)["total"], D(0))
 
     def test_due_date(self):
         from datetime import date

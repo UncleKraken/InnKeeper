@@ -68,19 +68,19 @@ class SecondCurrencyTests(HotelTestCase):
         self.assertContains(self.client.get(reverse("finance:day_close") + f"?date={self.today}"), "1200.00")
 
     def test_shift_hand_in(self):
-        shift = tabs.start_shift(self.waiter, opening_float=D("20"))
+        shift = tabs.start_shift(self.waiter, opening_float=D(20))
         o = self.order()
         self.client.login(username="waiter", password=PASSWORD)
         self.client.post(reverse("outlets:settle", args=[o.pk]), {"how": "cash", "tendered": "1500", "tender_currency": "ALL"})
         s = tabs.summary(shift)
         self.assertEqual((s["expected_cash"], s["foreign_received"]), (D("16.00"), D("1500.00")))  # 20 − 4.00 change
-        tabs.end_shift(shift, counted=D("16"), counted_second=D("1500"), user=self.waiter)
+        tabs.end_shift(shift, counted=D(16), counted_second=D(1500), user=self.waiter)
         shift.refresh_from_db()
         self.assertEqual((shift.expected_second, shift.counted_second), (D("1500.00"), D("1500.00")))
 
     def test_reception_takes_lek_on_a_room_bill(self):
         res = self.make_reservation(start=-1, nights=1, status=Reservation.Status.CHECKED_IN)
-        p = fd.add_payment(res.folio, amount=D("80.00"), method="cash", user=self.reception, foreign_amount=D("8500"))
+        p = fd.add_payment(res.folio, amount=D("80.00"), method="cash", user=self.reception, foreign_amount=D(8500))
         self.assertEqual((p.tendered, p.change, p.foreign_currency), (D("85.00"), D("5.00"), "ALL"))
         self.client.login(username="desk", password=PASSWORD)
         self.assertContains(self.client.get(reverse("frontdesk:reservation_detail", args=[res.pk])), "8500 ALL")
@@ -122,7 +122,7 @@ class WholeUnitTests(HotelTestCase):
 
         self.assertEqual(due_in_second(D("4.40"), D("0.0104"), "ALL"), D("424.00"))
         self.assertEqual(due_in_second(D("4.40"), D("0.0104"), "EUR"), D("423.08"))
-        self.assertEqual(due_in_second(D("1000"), D("100"), "EUR"), D("10.00"))
+        self.assertEqual(due_in_second(D(1000), D(100), "EUR"), D("10.00"))
 
 
 class UnclosedDayTests(HotelTestCase):
@@ -137,7 +137,7 @@ class UnclosedDayTests(HotelTestCase):
         r = self.client.get(reverse("finance:day_close"))
         self.assertContains(r, "alert alert-warning no-print")
         self.assertContains(r, f"?date={(self.today - timedelta(days=1)).isoformat()}")
-        z = D("0")
+        z = D(0)
         DayClose.objects.create(
             business_date=self.today - timedelta(days=1), opening_float=z, cash_sales=z, cash_expenses=z, expected_cash=z,
             counted_cash=z, card_total=z, other_total=z, revenue_total=z,
@@ -156,12 +156,12 @@ class WholeLekChangeTests(HotelTestCase):
 
         order = pos.open_order(self.restaurant, table=self.table, user=self.waiter)
         pos.add_item(order, self.wine, user=self.waiter, quantity=2)  # 9.00 €; 866 L = 9.0064 € → would be 0.01 change
-        self.assertEqual(foreign_payment("ALL", D("866"))["tendered"], D("9.01"))
-        pos.pay_order(order, method="cash", user=self.waiter, foreign=foreign_payment("ALL", D("866")))
+        self.assertEqual(foreign_payment("ALL", D(866))["tendered"], D("9.01"))
+        pos.pay_order(order, method="cash", user=self.waiter, foreign=foreign_payment("ALL", D(866)))
         p = Payment.objects.get(order=order)
-        self.assertEqual((p.tendered, p.change, p.foreign_amount), (D("9.00"), D("0"), D("866.00")))
+        self.assertEqual((p.tendered, p.change, p.foreign_amount), (D("9.00"), D(0), D("866.00")))
         # A real overpayment still gives change.
         order2 = pos.open_order(self.restaurant, table=self.table, user=self.waiter)
         pos.add_item(order2, self.wine, user=self.waiter)
-        pos.pay_order(order2, method="cash", user=self.waiter, foreign=foreign_payment("ALL", D("500")))
+        pos.pay_order(order2, method="cash", user=self.waiter, foreign=foreign_payment("ALL", D(500)))
         self.assertEqual(Payment.objects.get(order=order2).change, D("0.70"))

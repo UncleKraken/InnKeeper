@@ -29,7 +29,7 @@ def link_url(link: PaymentLink, base_url: str = "") -> str:
 
 
 def create_link(
-    *, reservation=None, order=None, tip: Decimal = Decimal("0"), amount: Decimal, purpose: str, user=None,
+    *, reservation=None, order=None, tip: Decimal = Decimal(0), amount: Decimal, purpose: str, user=None,
     description: str = "", email_to: str = "",
 ) -> PaymentLink:
     hs = HotelSettings.load()
@@ -192,7 +192,7 @@ def _pay_order(link: PaymentLink, *, reference: str, user):
         on_bill = min(for_bill, order.remaining)
         payment = pos.pay_order(order, method=Payment.Method.ONLINE, user=user, amount=on_bill, reference=reference, tip=tip)
         for_bill -= on_bill
-        tip = Decimal("0")
+        tip = Decimal(0)
     if for_bill > 0 or tip > 0:
         extra = Payment.objects.create(
             amount=for_bill, tip=tip, method=Payment.Method.ONLINE, reference=reference, created_by=user

@@ -1,0 +1,28 @@
+# Lint rules for InnKeeper. CI runs `ruff check` with this file on every push.
+target-version = "py312"
+line-length = 130
+extend-exclude = ["*/migrations/*"]
+
+[lint]
+select = [
+    "F",      # real errors: undefined names, unused imports
+    "E9",     # syntax errors
+    "I",      # sorted imports
+    "B",      # likely bugs
+    "S110",   # silent try/except/pass
+    "UP",     # modern Python syntax
+    "SIM",    # simpler code
+    "FURB",   # cleaner standard-library use
+    "PLW1510",# subprocess.run without check=
+]
+ignore = [
+    "B008",   # function calls in defaults: Django's gettext_lazy in field definitions
+    "B904",   # raise ... from: messages to staff, not chained tracebacks
+    "SIM102", # nested ifs are sometimes easier to read
+    "SIM105", # try/except/pass reads plainly; contextlib.suppress is no clearer
+    "SIM108", # ternaries are not always clearer
+    "SIM117", # nested with blocks are fine
+]
+
+[lint.per-file-ignores]
+"*/tests/*" = ["B017", "B905", "S110"]

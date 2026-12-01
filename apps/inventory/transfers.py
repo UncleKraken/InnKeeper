@@ -52,7 +52,7 @@ def send(quantities: dict[int, Decimal], *, to: str, note: str = "", user) -> St
     while StockTransfer.objects.filter(code=code).exists():
         code = new_code()
     t = StockTransfer.objects.create(code=code, direction=StockTransfer.Direction.OUT, other=to[:120], note=note[:255], created_by=user)
-    lines, total = [], Decimal("0")
+    lines, total = [], Decimal(0)
     for pk, q in taken.items():
         item = items[pk]
         services._move(item, StockMove.Kind.TRANSFER, -q, user=user, unit_cost=item.cost, transfer=t, note=_("To %(b)s") % {"b": t.other})
@@ -128,7 +128,7 @@ def receive(data: dict, matches: list[int | None], *, user) -> StockTransfer:
         raise BusinessError(_("Something changed. Paste the code again."))
     supplier, _created = Supplier.objects.get_or_create(name=data["from"][:120] or _("Another business"))
     lines = []
-    for ln, pk in zip(data["lines"], matches):
+    for ln, pk in zip(data["lines"], matches, strict=True):
         if pk:
             item = StockItem.objects.get(pk=pk)
         else:

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import privacy, breakfast_views, channel_manager, channels, checkin, groups, register, views
+from . import breakfast_views, channel_manager, channels, checkin, groups, privacy, register, views
 
 app_name = "frontdesk"
 

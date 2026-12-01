@@ -14,7 +14,7 @@ from apps.housekeeping.models import HousekeepingTask
 class ReservationRulesTests(HotelTestCase):
     def test_creating_a_reservation_opens_a_folio(self):
         res = self.make_reservation()
-        self.assertEqual(res.folio.balance, Decimal("0"))
+        self.assertEqual(res.folio.balance, Decimal(0))
         self.assertEqual(res.code, f"R{res.pk:06d}")
 
     def test_double_booking_the_same_room_is_refused(self):
@@ -40,14 +40,14 @@ class ReservationRulesTests(HotelTestCase):
             arrival=self.today,
             departure=self.today + timedelta(days=1),
             adults=3,
-            rate=Decimal("80"),
+            rate=Decimal(80),
         )
         with self.assertRaises(ValidationError):
             services.save_reservation(res, self.reception)
 
     def test_departure_must_follow_arrival(self):
         res = Reservation(
-            guest=self.guest, room=self.room, arrival=self.today, departure=self.today, adults=1, rate=Decimal("80")
+            guest=self.guest, room=self.room, arrival=self.today, departure=self.today, adults=1, rate=Decimal(80)
         )
         with self.assertRaises(ValidationError):
             services.save_reservation(res, self.reception)
@@ -130,7 +130,7 @@ class LedgerTests(HotelTestCase):
     def test_only_managers_can_void(self):
         res = self.make_reservation()
         charge = services.add_charge(
-            res.folio, description="Parking", quantity=2, unit_price=Decimal("5"), user=self.reception
+            res.folio, description="Parking", quantity=2, unit_price=Decimal(5), user=self.reception
         )
         self.assertEqual(charge.amount, Decimal("10.00"))
         with self.assertRaises(BusinessError):
@@ -138,11 +138,11 @@ class LedgerTests(HotelTestCase):
         with self.assertRaises(BusinessError):
             services.void_entry(charge, reason=" ", user=self.manager)
         services.void_entry(charge, reason="Guest had no car", user=self.manager)
-        self.assertEqual(res.folio.balance, Decimal("0"))
+        self.assertEqual(res.folio.balance, Decimal(0))
         self.assertTrue(Charge.objects.filter(pk=charge.pk).exists(), "voided entries are kept, never deleted")
 
     def test_refunds_reduce_payments(self):
         res = self.make_reservation()
-        services.add_payment(res.folio, amount=Decimal("50"), method="cash", user=self.reception)
-        services.add_payment(res.folio, amount=Decimal("-20"), method="cash", user=self.reception)
-        self.assertEqual(res.folio.balance, Decimal("-30"))
+        services.add_payment(res.folio, amount=Decimal(50), method="cash", user=self.reception)
+        services.add_payment(res.folio, amount=Decimal(-20), method="cash", user=self.reception)
+        self.assertEqual(res.folio.balance, Decimal(-30))

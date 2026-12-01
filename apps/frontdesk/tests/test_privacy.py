@@ -45,7 +45,7 @@ class EraseGuestTests(HotelTestCase):
         folio, _ = Folio.objects.get_or_create(reservation=res)
         from apps.finance.models import Charge
 
-        Charge.objects.create(folio=folio, kind="other", description="Room", quantity=1, unit_price=Decimal("50"))
+        Charge.objects.create(folio=folio, kind="other", description="Room", quantity=1, unit_price=Decimal(50))
         from apps.marketing.models import Contact
 
         Contact.objects.create(email="arta@example.com", name="Arta")

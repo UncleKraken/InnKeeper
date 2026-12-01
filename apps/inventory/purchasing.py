@@ -184,7 +184,7 @@ def _save_lines(po: PurchaseOrder, post) -> None:
 
     items = {str(i.pk): i for i in StockItem.objects.filter(is_active=True)}
     new = []
-    for i, q, c in zip(post.getlist("item"), post.getlist("qty"), post.getlist("cost")):
+    for i, q, c in zip(post.getlist("item"), post.getlist("qty"), post.getlist("cost"), strict=False):
         if not i:
             continue
         if i not in items:

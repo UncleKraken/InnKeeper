@@ -22,11 +22,11 @@ class VoucherTests(HotelTestCase):
         return o
 
     def test_sell_then_spend_in_two_visits(self):
-        v = loyalty.sell_voucher(amount=D("30"), method="cash", user=self.waiter, buyer="Ana")
+        v = loyalty.sell_voucher(amount=D(30), method="cash", user=self.waiter, buyer="Ana")
         self.assertRegex(v.code, r"^[A-Z2-9]{4}-[A-Z2-9]{4}$")
         self.assertIsNotNone(v.expires_on)
         s = day_summary(self.today)
-        self.assertEqual((s["cash"], s["revenue"], s["vouchers_sold"]), (D("30"), D("0"), D("30")))
+        self.assertEqual((s["cash"], s["revenue"], s["vouchers_sold"]), (D(30), D(0), D(30)))
         o1 = self._order(2)  # 22.00
         pos.pay_order(o1, method="voucher", user=self.waiter, voucher_code=v.code.lower().replace("-", " "))
         o1.refresh_from_db()
@@ -35,7 +35,7 @@ class VoucherTests(HotelTestCase):
         o2 = self._order(1)  # 11.00, voucher covers 8, the rest cash
         pos.pay_order(o2, method="voucher", user=self.waiter, voucher_code=v.code)
         o2.refresh_from_db()
-        self.assertEqual((o2.status, o2.remaining, v.balance), ("open", D("3.00"), D("0")))
+        self.assertEqual((o2.status, o2.remaining, v.balance), ("open", D("3.00"), D(0)))
         with self.assertRaises(BusinessError):
             pos.pay_order(o2, method="voucher", user=self.waiter, voucher_code=v.code)
         pos.pay_order(o2, method="cash", user=self.waiter)
@@ -46,19 +46,19 @@ class VoucherTests(HotelTestCase):
     def test_fiscal_payment_type(self):
         from apps.fiscal.services import _payments
 
-        kind, rows = _payments([("voucher", D("10")), ("cash", D("5"))], D("15"))
+        kind, rows = _payments([("voucher", D(10)), ("cash", D(5))], D(15))
         self.assertEqual(kind, "CASH")
         self.assertIn({"type": "SVOUCHER", "amount": "10.00"}, rows)
 
     def test_expired_voided_and_unknown(self):
-        v = loyalty.sell_voucher(amount=D("10"), method="card", user=self.waiter)
+        v = loyalty.sell_voucher(amount=D(10), method="card", user=self.waiter)
         GiftVoucher.objects.filter(pk=v.pk).update(expires_on=self.today.replace(year=self.today.year - 1))
         o = self._order()
         with self.assertRaises(BusinessError):
             pos.pay_order(o, method="voucher", user=self.waiter, voucher_code=v.code)
         with self.assertRaises(BusinessError):
             pos.pay_order(o, method="voucher", user=self.waiter, voucher_code="NOPE-NOPE")
-        v2 = loyalty.sell_voucher(amount=D("10"), method="cash", user=self.waiter)
+        v2 = loyalty.sell_voucher(amount=D(10), method="cash", user=self.waiter)
         with self.assertRaises(BusinessError):
             loyalty.void_voucher(v2, user=self.waiter, reason="x")
         loyalty.void_voucher(v2, user=self.manager, reason="sold by mistake")
@@ -67,11 +67,11 @@ class VoucherTests(HotelTestCase):
             pos.pay_order(o, method="voucher", user=self.waiter, voucher_code=v2.code)
 
     def test_voided_receipt_gives_the_value_back(self):
-        v = loyalty.sell_voucher(amount=D("20"), method="cash", user=self.waiter)
+        v = loyalty.sell_voucher(amount=D(20), method="cash", user=self.waiter)
         o = self._order()
         pos.pay_order(o, method="voucher", user=self.waiter, voucher_code=v.code)
         pos.void_receipt(o, user=self.manager, reason="wrong table")
-        self.assertEqual(v.balance, D("20"))
+        self.assertEqual(v.balance, D(20))
 
     def test_pages_and_till(self):
         self.client.login(username="waiter", password=PASSWORD)

@@ -1,10 +1,10 @@
 from datetime import date, timedelta
 from decimal import Decimal
 
-from django.db import transaction
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.db.models import Q
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -32,8 +32,8 @@ from .forms import (
     SeasonRateForm,
     VoidForm,
 )
-from .models import Guest, Reservation, Room, RoomType, SeasonRate
 from .groups import group_check_out
+from .models import Guest, Reservation, Room, RoomType, SeasonRate
 
 
 def _parse_date(value, default: date) -> date:
@@ -228,7 +228,7 @@ def reservation_detail(request, pk):
     overdue_days = (timezone.localdate() - res.departure).days if res.status == Reservation.Status.CHECKED_IN else 0
     pending_nights = 0
     posted = folio.accommodation_nights_posted()
-    extra_nights, extra_amount = 0, Decimal("0")
+    extra_nights, extra_amount = 0, Decimal(0)
     if res.status == Reservation.Status.CHECKED_IN and overdue_days > 0:
         # Past the booked day: show the booked stay, and the extra nights apart (reception decides at check-out).
         pending_nights = max(0, res.nights - posted)
@@ -241,7 +241,7 @@ def reservation_detail(request, pk):
     pending_rooms = res.amount_for_nights(posted, posted + pending_nights)
     from .services import tourist_tax_amount
 
-    pending_tax = tourist_tax_amount(res, posted, posted + pending_nights) if pending_nights else Decimal("0")
+    pending_tax = tourist_tax_amount(res, posted, posted + pending_nights) if pending_nights else Decimal(0)
     pending_amount = pending_rooms + pending_tax
     from apps.payments.services import link_url
 
@@ -268,12 +268,12 @@ def reservation_detail(request, pk):
             "charge_form": ChargeForm(),
             "free_rooms": _free_rooms(res) if res.is_active else [],
             "payment_form": PaymentForm(
-                initial={"amount": max(folio.balance + pending_amount, Decimal("0")).quantize(Decimal("0.01")) or None}
+                initial={"amount": max(folio.balance + pending_amount, Decimal(0)).quantize(Decimal("0.01")) or None}
             ),
             "today": timezone.localdate(),
             "payment_links": links,
             "payments_on": HotelSettings.load().payments_configured,
-            "link_amount": link_amount or max(folio.balance + pending_amount, Decimal("0")).quantize(Decimal("0.01")),
+            "link_amount": link_amount or max(folio.balance + pending_amount, Decimal(0)).quantize(Decimal("0.01")),
             "link_purpose": "deposit" if link_amount else "balance",
             "guest_message": _guest_message_ctx(res),
             "checkin": _checkin_ctx(res, address_for_other_devices(request)),
@@ -583,10 +583,10 @@ def invoice(request, pk):
 
     hs = HotelSettings.load()
     total = folio.total_charges
-    vat = Decimal("0")
+    vat = Decimal(0)
     for c in folio.charges.active():
         rate = hs.vat_rate_accommodation if c.kind == "accommodation" else hs.vat_rate
-        vat += c.amount * rate / (Decimal("100") + rate) if hs.charges_vat else Decimal("0")
+        vat += c.amount * rate / (Decimal(100) + rate) if hs.charges_vat else Decimal(0)
     vat = vat.quantize(Decimal("0.01"))
     from django.utils import translation
 

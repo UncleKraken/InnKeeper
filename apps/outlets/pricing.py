@@ -28,7 +28,7 @@ def rule_for(item: Item, when=None) -> PriceRule | None:
 def adjust(amount: Decimal, rule: PriceRule | None) -> Decimal:
     if rule is None:
         return amount
-    return max(Decimal("0"), (amount * (Decimal("100") + rule.percent) / Decimal("100")).quantize(CENT, ROUND_HALF_UP))
+    return max(Decimal(0), (amount * (Decimal(100) + rule.percent) / Decimal(100)).quantize(CENT, ROUND_HALF_UP))
 
 
 def current_prices(items, when=None) -> dict[int, tuple[Decimal, str, Decimal]]:
@@ -45,5 +45,5 @@ def current_prices(items, when=None) -> dict[int, tuple[Decimal, str, Decimal]]:
             if (not outlets or item.category.outlet_id in outlets) and (not categories or item.category_id in categories):
                 rule = r
                 break
-        out[item.pk] = (adjust(item.price, rule), rule.label if rule else "", rule.percent if rule else Decimal("0"))
+        out[item.pk] = (adjust(item.price, rule), rule.label if rule else "", rule.percent if rule else Decimal(0))
     return out

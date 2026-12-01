@@ -19,7 +19,7 @@ NONCASH_METHODS = {"bank_transfer", "other"}
 # Fiscal package 2026: businesses may not pay each other more than 100,000 lekë in cash; above that the payment
 # goes through a bank and the invoice is an e-invoice. Card payments are cash-type fiscal invoices too, which the
 # tax office rejects for a company above the limit (error 40), so only a bank transfer is allowed there.
-B2B_CASH_LIMIT = Decimal("100000")
+B2B_CASH_LIMIT = Decimal(100000)
 CASH_TYPE_METHODS = {"cash", "card", "online", "voucher"}
 
 

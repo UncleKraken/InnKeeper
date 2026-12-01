@@ -86,7 +86,7 @@ def qty(value):
     except (InvalidOperation, TypeError, ValueError):
         return value
     if d == d.to_integral():
-        d = d.quantize(Decimal("1"))
+        d = d.quantize(Decimal(1))
     return number_format(d, use_l10n=True)
 
 
@@ -117,13 +117,13 @@ def release_notes(text):
 
     text = (text or "").replace("\r\n", "\n")
     # The notes hold "**Shqip**" and "**English**" sections; keep the one for the reader.
-    parts = re.split(r"^\*\*(Shqip|English)\*\*\s*$", text, flags=re.M)
+    parts = re.split(r"^\*\*(Shqip|English)\*\*\s*$", text, flags=re.MULTILINE)
     if len(parts) >= 5:
-        sections = dict(zip(parts[1::2], parts[2::2]))
+        sections = dict(zip(parts[1::2], parts[2::2], strict=True))
         want = "Shqip" if (get_language() or "").startswith("sq") else "English"
         body = sections.get(want, "")
         # The install steps ("### Install or update ...") are for the download page, not this one.
-        text = re.split(r"^###\s", body, flags=re.M)[0]
+        text = re.split(r"^###\s", body, flags=re.MULTILINE)[0]
 
     def inline(s):
         s = escape(s)

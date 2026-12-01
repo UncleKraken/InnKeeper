@@ -63,7 +63,7 @@ def lan_address() -> str:
 
         if addr := found():
             return addr
-    except Exception:
+    except Exception:  # noqa: S110 - fall back to the socket check below
         pass
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
@@ -154,14 +154,12 @@ def prepare_database(log) -> None:
 
 def daily_jobs(log, stop: threading.Event) -> None:
     """Daily automatic backup, the nightly room-charge posting and channel calendar sync (every 15 minutes)."""
+    from django.db import close_old_connections
     from django.utils import timezone
 
     from apps.core.backup import backup_dir, save_backup_to_disk
-    from apps.frontdesk.services import night_audit
-
-    from django.db import close_old_connections
-
     from apps.core.models import clear_settings_cache
+    from apps.frontdesk.services import night_audit
 
     state = data_dir() / "last_audit.txt"
     while not stop.is_set():
@@ -221,12 +219,10 @@ def daily_jobs(log, stop: threading.Event) -> None:
 def channel_jobs(log, stop: threading.Event) -> None:
     """Channel manager (Channex): new bookings every minute, availability and prices when they change,
     and a full refresh every night."""
-    from apps.core.models import HotelSettings
-    from apps.frontdesk.channex import sync
-
     from django.db import close_old_connections
 
-    from apps.core.models import clear_settings_cache
+    from apps.core.models import HotelSettings, clear_settings_cache
+    from apps.frontdesk.channex import sync
 
     last_full = None
     while not stop.is_set():

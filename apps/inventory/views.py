@@ -253,7 +253,7 @@ def delivery_create(request):
         try:
             lines = []
             by_id = {str(i.pk): i for i in items}
-            for i, q, c in zip(ids, qtys, costs):
+            for i, q, c in zip(ids, qtys, costs, strict=False):
                 rows.append({"item": i, "qty": q, "cost": c})
                 if not i:
                     continue
@@ -392,7 +392,7 @@ def recipes(request):
                 "item": item,
                 "lines": lines,
                 "cost": cost,
-                "margin": (100 - cost * 100 / item.price).quantize(Decimal("1")) if lines and item.price else None,
+                "margin": (100 - cost * 100 / item.price).quantize(Decimal(1)) if lines and item.price else None,
                 "can_track": not lines
                 and item.duration_minutes is None
                 and item.category.outlet.kind in TRACKABLE_KINDS,
@@ -421,7 +421,7 @@ def recipe_edit(request, item_id):
         by_id = {str(s.pk): s for s in stock_items}
         try:
             wanted: dict[int, Decimal] = {}
-            for sid, q in zip(request.POST.getlist("stock"), request.POST.getlist("qty")):
+            for sid, q in zip(request.POST.getlist("stock"), request.POST.getlist("qty"), strict=False):
                 qty = _qty(q)
                 if not sid or qty is None:
                     continue

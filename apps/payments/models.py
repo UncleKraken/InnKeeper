@@ -73,4 +73,4 @@ class PaymentLink(models.Model):
 
     @property
     def minor_units(self) -> int:
-        return int((self.amount * 100).quantize(Decimal("1")))
+        return int((self.amount * 100).quantize(Decimal(1)))

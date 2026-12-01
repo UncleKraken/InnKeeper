@@ -15,7 +15,7 @@ class TaxStatusTests(HotelTestCase):
     def status(self, value, **extra):
         hs = HotelSettings.load()
         hs.tax_id = "L12345678A"
-        hs.vat_rate = Decimal("20")
+        hs.vat_rate = Decimal(20)
         hs.fiscal_enabled = True
         hs.tax_status = value
         for k, v in extra.items():
@@ -67,7 +67,7 @@ class TaxStatusTests(HotelTestCase):
         fd.check_out(res, self.reception, allow_balance=True)
         invoice = self.client.get(reverse("frontdesk:invoice", args=[res.pk]))
         self.assertNotContains(invoice, "NIPT")
-        self.assertEqual(invoice.context["vat"], Decimal("0"))
+        self.assertEqual(invoice.context["vat"], Decimal(0))
 
     def test_settings_form_needs_a_rate_for_vat(self):
         self.client.login(username="boss", password=PASSWORD)
@@ -90,4 +90,4 @@ class TaxStatusTests(HotelTestCase):
             SetupAnswers(business_type="restaurant", name="Kafe e Shoqatës", modules={"outlets"}, tax_status="none"),
             self.manager,
         )
-        self.assertEqual((hs.tax_status, hs.vat_rate, hs.registered), ("none", Decimal("0"), False))
+        self.assertEqual((hs.tax_status, hs.vat_rate, hs.registered), ("none", Decimal(0), False))

@@ -349,7 +349,7 @@ def sales(request):
     for o in orders.only("closed_at", "discount").prefetch_related("lines"):
         hours[timezone.localtime(o.closed_at).hour] += o.total
     busy_hours = [(h, v) for h, v in hours.items() if v]
-    hour_max = max([v for _h, v in busy_hours] + [Decimal("1")])
+    hour_max = max([v for _h, v in busy_hours] + [Decimal(1)])
     revenue = sum((r["total"] for r in staff_rows), ZERO)
     if request.GET.get("format") == "xlsx":
         return _sales_xlsx(start, end, lines, orders, staff_rows, busy_hours, revenue)
