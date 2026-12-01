@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 19:48+0000\n"
+"POT-Creation-Date: 2026-12-01 00:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -654,7 +654,7 @@ msgid "Stock items"
 msgstr "Artikujt e stokut"
 
 #: apps/core/importer.py:55 apps/finance/tourist_tax.py:71
-#: apps/outlets/printing.py:307 templates/base.html:36
+#: apps/outlets/printing.py:309 templates/base.html:36
 #: templates/booking/checkin.html:16 templates/booking/details.html:39
 #: templates/booking/email_guest.html:14 templates/booking/status.html:31
 #: templates/finance/tourist_tax.html:29 templates/frontdesk/breakfast.html:34
@@ -782,7 +782,7 @@ msgstr ""
 "TVSH apo fiskalizim, dhe kuponat shënohen si kupona të brendshëm. Pyesni "
 "kontabilistin nëse nuk jeni të sigurt."
 
-#: apps/core/models.py:38 apps/core/models.py:640 apps/frontdesk/models.py:90
+#: apps/core/models.py:38 apps/core/models.py:662 apps/frontdesk/models.py:90
 #: apps/staff/models.py:69
 msgid "address"
 msgstr "adresa"
@@ -1283,7 +1283,7 @@ msgstr ""
 
 #: apps/core/models.py:264 apps/finance/models.py:294
 #: apps/finance/models.py:331 apps/finance/models.py:384
-#: apps/fiscal/models.py:116 apps/frontdesk/models.py:426
+#: apps/fiscal/models.py:120 apps/frontdesk/models.py:426
 #: apps/payments/models.py:44 apps/staff/models.py:74 apps/staff/models.py:201
 msgid "amount"
 msgstr "shuma"
@@ -1525,66 +1525,113 @@ msgid "Turn off only when going live."
 msgstr "Çaktivizojeni vetëm kur kaloni në punë reale."
 
 #: apps/core/models.py:368
+msgid "how receipts are fiscalized"
+msgstr "si fiskalizohen kuponat"
+
+#: apps/core/models.py:372
+msgid "Through fature.al (certified provider)"
+msgstr "Përmes fature.al (ofrues i certifikuar)"
+
+#: apps/core/models.py:373
+msgid "Directly to the tax authority (needs certified software codes)"
+msgstr "Direkt te tatimet (kërkon kode softueri të certifikuar)"
+
+#: apps/core/models.py:376
+msgid ""
+"InnKeeper is not certified software. Through a certified provider, the "
+"provider signs and registers each sale under its own certification."
+msgstr ""
+"InnKeeper nuk është softuer i certifikuar. Përmes një ofruesi të "
+"certifikuar, ofruesi e nënshkruan dhe e regjistron çdo shitje me "
+"certifikimin e vet."
+
+#: apps/core/models.py:379
+msgid "fature.al API token"
+msgstr "tokeni API i fature.al"
+
+#: apps/core/models.py:379
+msgid "In fature.al: Settings → API tokens."
+msgstr "Në fature.al: Cilësimet → API tokens."
+
+#: apps/core/models.py:382
+msgid "fature.al client id"
+msgstr "client id i fature.al"
+
+#: apps/core/models.py:382
+msgid ""
+"Starts with ft_id_. fature.al gives it to InnKeeper's users on request."
+msgstr ""
+"Fillon me ft_id_. fature.al ua jep përdoruesve të InnKeeper-it me kërkesë."
+
+#: apps/core/models.py:384
+msgid "fature.al client secret"
+msgstr "client secret i fature.al"
+
+#: apps/core/models.py:384
+msgid "Starts with ft_sk_."
+msgstr "Fillon me ft_sk_."
+
+#: apps/core/models.py:386
 msgid "business unit code"
 msgstr "kodi i njësisë së biznesit"
 
-#: apps/core/models.py:368
+#: apps/core/models.py:386
 msgid "From the self-care portal, e.g. ab123cd456."
 msgstr "Nga portali self-care, p.sh. ab123cd456."
 
-#: apps/core/models.py:371 apps/outlets/models.py:144
+#: apps/core/models.py:389 apps/outlets/models.py:144
 msgid "cash register (TCR) code"
 msgstr "kodi i arkës (TCR)"
 
-#: apps/core/models.py:374
+#: apps/core/models.py:392
 msgid "Used by reception and by outlets without their own cash register code."
 msgstr ""
 "Përdoret nga recepsioni dhe nga pikat e shitjes që nuk kanë kodin e vet të "
 "arkës."
 
-#: apps/core/models.py:376
+#: apps/core/models.py:394
 msgid "software code"
 msgstr "kodi i softuerit"
 
-#: apps/core/models.py:377
+#: apps/core/models.py:395
 msgid "maintainer code"
 msgstr "kodi i mirëmbajtësit"
 
-#: apps/core/models.py:379
+#: apps/core/models.py:397
 msgid "default operator code"
 msgstr "kodi i paracaktuar i operatorit"
 
-#: apps/core/models.py:382
+#: apps/core/models.py:400
 msgid "Used for staff members who don't have their own operator code."
 msgstr "Përdoret për stafin që nuk ka kodin e vet të operatorit."
 
-#: apps/core/models.py:384
+#: apps/core/models.py:402
 msgid "town"
 msgstr "qyteti"
 
-#: apps/core/models.py:385
+#: apps/core/models.py:403
 msgid "digital certificate"
 msgstr "certifikata dixhitale"
 
-#: apps/core/models.py:386
+#: apps/core/models.py:404
 msgid "certificate password"
 msgstr "fjalëkalimi i certifikatës"
 
-#: apps/core/models.py:388
+#: apps/core/models.py:406
 msgid "VAT rate for accommodation (%)"
 msgstr "Norma e TVSH-së për akomodimin (%)"
 
-#: apps/core/models.py:392
+#: apps/core/models.py:410
 msgid "Room nights. Food, drinks and other services use the main VAT rate."
 msgstr ""
 "Netët e qëndrimit. Ushqimi, pijet dhe shërbimet e tjera përdorin normën "
 "kryesore të TVSH-së."
 
-#: apps/core/models.py:395
+#: apps/core/models.py:413
 msgid "IBAN for bank transfers"
 msgstr "IBAN për transfertat bankare"
 
-#: apps/core/models.py:398
+#: apps/core/models.py:416
 msgid ""
 "Printed on e-invoices to companies, so they know where to pay. E.g. AL47 "
 "2121 1009 0000 0002 3569 8741."
@@ -1592,19 +1639,19 @@ msgstr ""
 "Shtypet në e-faturat për kompanitë, që të dinë ku të paguajnë. P.sh. AL47 "
 "2121 1009 0000 0002 3569 8741."
 
-#: apps/core/models.py:401
+#: apps/core/models.py:419
 msgid "days to pay an e-invoice"
 msgstr "ditë për pagesën e e-faturës"
 
-#: apps/core/models.py:401
+#: apps/core/models.py:419
 msgid "The payment due date on e-invoices to companies."
 msgstr "Afati i pagesës në e-faturat për kompanitë."
 
-#: apps/core/models.py:404
+#: apps/core/models.py:422
 msgid "exchange rate (lekë for 1 unit of your currency)"
 msgstr "kursi i këmbimit (lekë për 1 njësi të monedhës suaj)"
 
-#: apps/core/models.py:409
+#: apps/core/models.py:427
 msgid ""
 "Only if prices are not in lekë (ALL), e.g. 100.50 for EUR. Use the Bank of "
 "Albania rate."
@@ -1612,31 +1659,31 @@ msgstr ""
 "Vetëm nëse çmimet nuk janë në lekë (ALL), p.sh. 100.50 për EUR. Përdorni "
 "kursin e Bankës së Shqipërisë."
 
-#: apps/core/models.py:415
+#: apps/core/models.py:433
 msgid "Every 15 minutes"
 msgstr "Çdo 15 minuta"
 
-#: apps/core/models.py:416
+#: apps/core/models.py:434
 msgid "Every 30 minutes"
 msgstr "Çdo 30 minuta"
 
-#: apps/core/models.py:417
+#: apps/core/models.py:435
 msgid "Every hour"
 msgstr "Çdo orë"
 
-#: apps/core/models.py:418
+#: apps/core/models.py:436
 msgid "Every 4 hours"
 msgstr "Çdo 4 orë"
 
-#: apps/core/models.py:419
+#: apps/core/models.py:437
 msgid "Once a day"
 msgstr "Një herë në ditë"
 
-#: apps/core/models.py:422
+#: apps/core/models.py:440
 msgid "copy the data to another place automatically"
 msgstr "kopjo të dhënat automatikisht në një vend tjetër"
 
-#: apps/core/models.py:424
+#: apps/core/models.py:442
 msgid ""
 "A full copy is written there regularly, so a broken or stolen computer never"
 " loses your data."
@@ -1644,11 +1691,11 @@ msgstr ""
 "Aty shkruhet rregullisht një kopje e plotë, që të mos i humbni kurrë të "
 "dhënat, edhe nëse kompjuteri prishet ose vidhet."
 
-#: apps/core/models.py:427
+#: apps/core/models.py:445
 msgid "folder"
 msgstr "dosja"
 
-#: apps/core/models.py:431
+#: apps/core/models.py:449
 msgid ""
 "A USB drive (e.g. E:\\InnKeeper) or a folder that OneDrive, Google Drive or "
 "Dropbox keeps in the cloud."
@@ -1656,15 +1703,15 @@ msgstr ""
 "Një USB (p.sh. E:\\InnKeeper) ose një dosje që OneDrive, Google Drive ose "
 "Dropbox e mban në cloud."
 
-#: apps/core/models.py:434
+#: apps/core/models.py:452
 msgid "how often"
 msgstr "sa shpesh"
 
-#: apps/core/models.py:436
+#: apps/core/models.py:454
 msgid "password for the copies"
 msgstr "fjalëkalimi i kopjeve"
 
-#: apps/core/models.py:440
+#: apps/core/models.py:458
 msgid ""
 "Recommended for cloud folders: the copies are encrypted and can only be "
 "restored with this password. Write it down — without it the copies can't be "
@@ -1673,57 +1720,57 @@ msgstr ""
 "Rekomandohet për dosjet në cloud: kopjet enkriptohen dhe rikthehen vetëm me "
 "këtë fjalëkalim. Shkruajeni diku — pa të kopjet nuk hapen dot."
 
-#: apps/core/models.py:451
+#: apps/core/models.py:469
 msgid "connect to the channel manager"
 msgstr "lidhu me menaxherin e kanaleve"
 
-#: apps/core/models.py:452
+#: apps/core/models.py:470
 msgid "Channex API key"
 msgstr "Çelësi API i Channex"
 
-#: apps/core/models.py:453
+#: apps/core/models.py:471
 msgid "Channex property ID"
 msgstr "ID e pronës në Channex"
 
-#: apps/core/models.py:455
+#: apps/core/models.py:473
 msgid "use the Channex test system (staging)"
 msgstr "përdor sistemin provë të Channex (staging)"
 
-#: apps/core/models.py:455
+#: apps/core/models.py:473
 msgid "For trying it out before going live."
 msgstr "Për ta provuar para se ta përdorni realisht."
 
-#: apps/core/models.py:457
+#: apps/core/models.py:475
 msgid "send availability for (days)"
 msgstr "dërgo disponueshmërinë për (ditë)"
 
-#: apps/core/models.py:462 apps/core/models.py:463
+#: apps/core/models.py:480 apps/core/models.py:481
 msgid "hotel settings"
 msgstr "cilësimet e biznesit"
 
-#: apps/core/models.py:590
+#: apps/core/models.py:612
 msgid "action"
 msgstr "veprimi"
 
-#: apps/core/models.py:591 apps/finance/models.py:291
+#: apps/core/models.py:613 apps/finance/models.py:291
 #: apps/finance/models.py:382 apps/frontdesk/models.py:18
 #: apps/outlets/models.py:214 apps/payments/models.py:43
 msgid "description"
 msgstr "përshkrimi"
 
-#: apps/core/models.py:594 apps/outlets/models.py:393
+#: apps/core/models.py:616 apps/outlets/models.py:393
 msgid "time"
 msgstr "koha"
 
-#: apps/core/models.py:597
+#: apps/core/models.py:619
 msgid "audit entry"
 msgstr "regjistrim aktiviteti"
 
-#: apps/core/models.py:598
+#: apps/core/models.py:620
 msgid "audit log"
 msgstr "regjistri i aktivitetit"
 
-#: apps/core/models.py:638 apps/finance/models.py:81
+#: apps/core/models.py:660 apps/finance/models.py:81
 #: apps/finance/models.py:156 apps/frontdesk/models.py:16
 #: apps/frontdesk/models.py:304 apps/inventory/models.py:25
 #: apps/inventory/models.py:60 apps/marketing/models.py:31
@@ -1736,7 +1783,7 @@ msgstr "regjistri i aktivitetit"
 msgid "name"
 msgstr "emri"
 
-#: apps/core/models.py:641
+#: apps/core/models.py:663
 msgid ""
 "How this computer reaches the other InnKeeper, e.g. http://100.64.1.7:8765 "
 "(Tailscale) or https://hotel.example.com"
@@ -1744,15 +1791,15 @@ msgstr ""
 "Si e arrin ky kompjuter InnKeeper-in tjetër, p.sh. http://100.64.1.7:8765 "
 "(Tailscale) ose https://hotel.example.com"
 
-#: apps/core/models.py:643
+#: apps/core/models.py:665
 msgid "sharing key"
 msgstr "çelësi i ndarjes"
 
-#: apps/core/models.py:643
+#: apps/core/models.py:665
 msgid "From the other business: Settings → Group overview."
 msgstr "Nga biznesi tjetër: Cilësimet → Pamja e grupit."
 
-#: apps/core/models.py:644 apps/frontdesk/models.py:32
+#: apps/core/models.py:666 apps/frontdesk/models.py:32
 #: apps/outlets/models.py:74 apps/outlets/models.py:114
 #: apps/outlets/models.py:197 apps/outlets/models.py:220
 #: apps/outlets/models.py:253 apps/outlets/models.py:271
@@ -1761,7 +1808,7 @@ msgstr "Nga biznesi tjetër: Cilësimet → Pamja e grupit."
 msgid "order"
 msgstr "renditja"
 
-#: apps/core/models.py:649
+#: apps/core/models.py:671
 msgid "business in the group"
 msgstr "biznes në grup"
 
@@ -1846,15 +1893,15 @@ msgid ""
 msgstr ""
 "Certifikata e vulës elektronike për fiskalizim (nga e-Albania / AKSHI)."
 
-#: apps/core/settings_views.py:345
+#: apps/core/settings_views.py:353
 msgid "This IBAN isn't valid. Check it on your bank statement."
 msgstr "Ky IBAN nuk është i saktë. Kontrollojeni në ekstraktin e bankës."
 
-#: apps/core/settings_views.py:365
+#: apps/core/settings_views.py:373
 msgid "The certificate can't be opened with this password."
 msgstr "Certifikata nuk hapet me këtë fjalëkalim."
 
-#: apps/core/settings_views.py:370 apps/core/settings_views.py:434
+#: apps/core/settings_views.py:378 apps/core/settings_views.py:448
 msgid ""
 "Fiscalization is for businesses registered with the tax authority (Business "
 "details)."
@@ -1862,7 +1909,7 @@ msgstr ""
 "Fiskalizimi është për bizneset e regjistruara në tatime (Të dhënat e "
 "biznesit)."
 
-#: apps/core/settings_views.py:372
+#: apps/core/settings_views.py:380
 msgid ""
 "Remove the sample data first (the banner at the top), then set up your own "
 "business."
@@ -1870,63 +1917,67 @@ msgstr ""
 "Hiqni fillimisht të dhënat shembull (shiriti lart), pastaj konfiguroni "
 "biznesin tuaj."
 
-#: apps/core/settings_views.py:374
+#: apps/core/settings_views.py:382
 msgid "Enter the NIPT in Business details first."
 msgstr "Vendosni fillimisht NIPT-in te Të dhënat e biznesit."
 
-#: apps/core/settings_views.py:377
+#: apps/core/settings_views.py:387
+msgid "Needed to fiscalize through fature.al."
+msgstr "Nevojitet për të fiskalizuar përmes fature.al."
+
+#: apps/core/settings_views.py:391
 msgid "Needed to fiscalize."
 msgstr "E nevojshme për fiskalizimin."
 
-#: apps/core/settings_views.py:379
+#: apps/core/settings_views.py:393
 msgid "Upload the certificate."
 msgstr "Ngarkoni certifikatën."
 
-#: apps/core/settings_views.py:383
+#: apps/core/settings_views.py:397
 #, python-format
 msgid "Your prices are in %(c)s: the tax authority needs the rate to lekë."
 msgstr "Çmimet tuaja janë në %(c)s: tatimet kërkojnë kursin në lekë."
 
-#: apps/core/settings_views.py:442 apps/core/settings_views.py:543
-#: apps/core/settings_views.py:691 apps/frontdesk/channel_manager.py:66
+#: apps/core/settings_views.py:456 apps/core/settings_views.py:557
+#: apps/core/settings_views.py:705 apps/frontdesk/channel_manager.py:67
 #: apps/staff/payroll_views.py:94
 msgid "Settings saved."
 msgstr "Cilësimet u ruajtën."
 
-#: apps/core/settings_views.py:477 apps/marketing/views.py:209
+#: apps/core/settings_views.py:491 apps/marketing/views.py:209
 msgid "Ana"
 msgstr "Ana"
 
-#: apps/core/settings_views.py:539
+#: apps/core/settings_views.py:553
 #, python-format
 msgid "Saved. First copy written: %(name)s"
 msgstr "U ruajt. Kopja e parë u shkrua: %(name)s"
 
-#: apps/core/settings_views.py:541
+#: apps/core/settings_views.py:555
 #, python-format
 msgid "Saved, but the copy failed: %(e)s"
 msgstr "U ruajt, por kopjimi dështoi: %(e)s"
 
-#: apps/core/settings_views.py:555
+#: apps/core/settings_views.py:569
 #, python-format
 msgid "Copy written: %(name)s"
 msgstr "Kopja u shkrua: %(name)s"
 
-#: apps/core/settings_views.py:557
+#: apps/core/settings_views.py:571
 #, python-format
 msgid "The copy failed: %(e)s"
 msgstr "Kopjimi dështoi: %(e)s"
 
-#: apps/core/settings_views.py:597
+#: apps/core/settings_views.py:611
 #, python-format
 msgid "Backup saved: %(name)s"
 msgstr "Kopja rezervë u ruajt: %(name)s"
 
-#: apps/core/settings_views.py:640
+#: apps/core/settings_views.py:654
 msgid "This file is not an InnKeeper backup."
 msgstr "Ky skedar nuk është kopje rezervë e InnKeeper-it."
 
-#: apps/core/settings_views.py:658
+#: apps/core/settings_views.py:672
 #, python-format
 msgid ""
 "Settings imported: %(o)s outlets, %(i)s menu items, %(t)s tables, %(r)s "
@@ -1935,11 +1986,11 @@ msgstr ""
 "Cilësimet u importuan: %(o)s pika, %(i)s artikuj menuje, %(t)s tavolina, "
 "%(r)s dhoma."
 
-#: apps/core/settings_views.py:666
+#: apps/core/settings_views.py:680
 msgid "Type RESTORE to confirm."
 msgstr "Shkruani RESTORE për të konfirmuar."
 
-#: apps/core/settings_views.py:676
+#: apps/core/settings_views.py:690
 #, python-format
 msgid ""
 "Backup restored. Sign in with an account from the restored data. A copy of "
@@ -1948,20 +1999,20 @@ msgstr ""
 "Kopja rezervë u rikthye. Hyni me një llogari nga të dhënat e rikthyera. Një "
 "kopje e të dhënave të mëparshme u ruajt si %(name)s."
 
-#: apps/core/settings_views.py:708 apps/core/settings_views.py:728
+#: apps/core/settings_views.py:722 apps/core/settings_views.py:742
 msgid "Fill in and save the email settings first."
 msgstr "Plotësoni dhe ruani fillimisht cilësimet e email-it."
 
-#: apps/core/settings_views.py:710
+#: apps/core/settings_views.py:724
 msgid "Add the email address the summary goes to first."
 msgstr "Shtoni fillimisht adresën email ku shkon përmbledhja."
 
-#: apps/core/settings_views.py:714
+#: apps/core/settings_views.py:728
 #, python-format
 msgid "Summary of %(d)s sent to %(to)s."
 msgstr "Përmbledhja e %(d)s u dërgua te %(to)s."
 
-#: apps/core/settings_views.py:716 apps/core/settings_views.py:735
+#: apps/core/settings_views.py:730 apps/core/settings_views.py:749
 msgid ""
 "The email could not be sent. Check the server, port, security, username and "
 "password."
@@ -1969,40 +2020,40 @@ msgstr ""
 "Email-i nuk u dërgua. Kontrolloni serverin, portën, sigurinë, emrin e "
 "përdoruesit dhe fjalëkalimin."
 
-#: apps/core/settings_views.py:730
+#: apps/core/settings_views.py:744
 msgid ""
 "Add an email address to your staff account or the business details first."
 msgstr ""
 "Shtoni fillimisht një adresë email në llogarinë tuaj ose te të dhënat e "
 "biznesit."
 
-#: apps/core/settings_views.py:731
+#: apps/core/settings_views.py:745
 msgid "InnKeeper test email"
 msgstr "Email provë nga InnKeeper"
 
-#: apps/core/settings_views.py:732
+#: apps/core/settings_views.py:746
 #, python-format
 msgid "Test email sent to %(to)s."
 msgstr "Email-i provë u dërgua te %(to)s."
 
-#: apps/core/settings_views.py:774
+#: apps/core/settings_views.py:788
 msgid "Nothing to import."
 msgstr "Asgjë për t'u importuar."
 
-#: apps/core/settings_views.py:778
+#: apps/core/settings_views.py:792
 #, python-format
 msgid "Imported: %(c)s new, %(u)s updated."
 msgstr "U importuan: %(c)s të reja, %(u)s të përditësuara."
 
-#: apps/core/settings_views.py:783
+#: apps/core/settings_views.py:797
 msgid "Choose a file."
 msgstr "Zgjidhni një skedar."
 
-#: apps/core/settings_views.py:787
+#: apps/core/settings_views.py:801
 msgid "The file is too large (5 MB at most)."
 msgstr "Skedari është shumë i madh (maksimumi 5 MB)."
 
-#: apps/core/settings_views.py:790
+#: apps/core/settings_views.py:804
 msgid ""
 "This is an old Excel file (.xls). In Excel choose File → Save as → “Excel "
 "Workbook (.xlsx)”, then upload that."
@@ -2419,7 +2470,7 @@ msgid "shifts"
 msgstr "turnet"
 
 #: apps/finance/models.py:249 apps/finance/models.py:402
-#: apps/fiscal/models.py:113 apps/inventory/models.py:129
+#: apps/fiscal/models.py:117 apps/inventory/models.py:129
 #: apps/inventory/models.py:149 apps/inventory/models.py:178
 #: apps/inventory/models.py:279 apps/outlets/models.py:392
 #: apps/staff/models.py:145 apps/staff/models.py:183
@@ -3032,7 +3083,7 @@ msgstr "Korrigjim"
 msgid "corrects"
 msgstr "korrigjon"
 
-#: apps/fiscal/models.py:51 apps/fiscal/models.py:114
+#: apps/fiscal/models.py:51 apps/fiscal/models.py:118
 msgid "cash register"
 msgstr "arka"
 
@@ -3045,35 +3096,35 @@ msgstr "totali"
 msgid "problem"
 msgstr "problemi"
 
-#: apps/fiscal/models.py:69
+#: apps/fiscal/models.py:71
 msgid "e-invoice code (EIC)"
 msgstr "kodi i e-faturës (EIC)"
 
-#: apps/fiscal/models.py:80
+#: apps/fiscal/models.py:82
 msgid "fiscal document"
 msgstr "dokument fiskal"
 
-#: apps/fiscal/models.py:81
+#: apps/fiscal/models.py:83
 msgid "fiscal documents"
 msgstr "dokumente fiskale"
 
-#: apps/fiscal/models.py:110 templates/fiscal/documents.html:48
+#: apps/fiscal/models.py:114 templates/fiscal/documents.html:48
 msgid "Opening cash"
 msgstr "Gjendja fillestare e arkës"
 
-#: apps/fiscal/models.py:111 templates/fiscal/documents.html:48
+#: apps/fiscal/models.py:115 templates/fiscal/documents.html:48
 msgid "Cash taken out"
 msgstr "Tërheqje parash"
 
-#: apps/fiscal/models.py:115
+#: apps/fiscal/models.py:119
 msgid "operation"
 msgstr "veprimi"
 
-#: apps/fiscal/models.py:128
+#: apps/fiscal/models.py:132
 msgid "cash deposit"
 msgstr "deklarim i arkës"
 
-#: apps/fiscal/models.py:129
+#: apps/fiscal/models.py:133
 msgid "cash deposits"
 msgstr "deklarime të arkës"
 
@@ -3095,17 +3146,29 @@ msgstr ""
 "Biznesi nuk ka ende një arkë të regjistruar, gjë që kërkon një kod softueri "
 "të certifikuar. Shihni Cilësimet → Fiskalizimi."
 
-#: apps/fiscal/services.py:222 apps/fiscal/services.py:231
+#: apps/fiscal/services.py:231 apps/fiscal/services.py:240
 msgid "offline"
 msgstr "pa lidhje"
 
-#: apps/fiscal/services.py:234
+#: apps/fiscal/services.py:243
 #, python-format
 msgid ""
 "No connection to the tax authority (%(e)s). It will be sent automatically."
 msgstr "Nuk ka lidhje me tatimet (%(e)s). Do të dërgohet automatikisht."
 
-#: apps/fiscal/services.py:272
+#: apps/fiscal/services.py:285
+#, python-format
+msgid "No connection to fature.al (%(e)s). It will be sent automatically."
+msgstr "Nuk ka lidhje me fature.al (%(e)s). Do të dërgohet automatikisht."
+
+#: apps/fiscal/services.py:310
+msgid ""
+"fature.al saved it and is waiting for the tax authority. It is checked again"
+" automatically."
+msgstr ""
+"fature.al e ruajti dhe po pret tatimet. Kontrollohet sërish automatikisht."
+
+#: apps/fiscal/services.py:343
 #, python-format
 msgid ""
 "No connection to the e-invoice service (%(e)s). It will be sent "
@@ -3114,7 +3177,15 @@ msgstr ""
 "Nuk ka lidhje me shërbimin e e-faturës (%(e)s). Do të dërgohet "
 "automatikisht."
 
-#: apps/fiscal/services.py:512 templates/booking/search.html:31
+#: apps/fiscal/services.py:498
+msgid ""
+"Through fature.al only the opening cash is reported from InnKeeper. Record "
+"cash taken in or out in fature.al."
+msgstr ""
+"Përmes fature.al, nga InnKeeper raportohet vetëm gjendja fillestare e arkës."
+" Paratë e futura ose të nxjerra gjatë ditës regjistrojini në fature.al."
+
+#: apps/fiscal/services.py:599 templates/booking/search.html:31
 #: templates/frontdesk/reservation_detail.html:191
 #: templates/staff/payroll.html:48
 msgid "night"
@@ -3262,29 +3333,29 @@ msgstr "Mëngjes i shënuar gabim"
 msgid "Room %(n)s: %(g)s breakfast(s) added to the bill."
 msgstr "Dhoma %(n)s: %(g)s mëngjes(e) u shtuan në faturë."
 
-#: apps/frontdesk/channel_manager.py:35
+#: apps/frontdesk/channel_manager.py:36
 msgid "Choose between 30 and 730 days."
 msgstr "Zgjidhni nga 30 deri në 730 ditë."
 
-#: apps/frontdesk/channel_manager.py:43
+#: apps/frontdesk/channel_manager.py:44
 msgid "Needed to connect."
 msgstr "E nevojshme për lidhjen."
 
-#: apps/frontdesk/channel_manager.py:74
+#: apps/frontdesk/channel_manager.py:75
 msgid "Room types linked. Availability and prices will be sent now."
 msgstr ""
 "Llojet e dhomave u lidhën. Disponueshmëria dhe çmimet do të dërgohen tani."
 
-#: apps/frontdesk/channel_manager.py:110
+#: apps/frontdesk/channel_manager.py:111
 msgid "Availability and prices sent to the channel manager."
 msgstr "Disponueshmëria dhe çmimet u dërguan te menaxheri i kanaleve."
 
-#: apps/frontdesk/channel_manager.py:113
+#: apps/frontdesk/channel_manager.py:114
 #, python-format
 msgid "%(n)s booking update(s) received."
 msgstr "U morën %(n)s përditësime rezervimesh."
 
-#: apps/frontdesk/channel_manager.py:115
+#: apps/frontdesk/channel_manager.py:116
 #, python-format
 msgid "The channel manager could not be reached: %(e)s"
 msgstr "Nuk u arrit lidhja me menaxherin e kanaleve: %(e)s"
@@ -5267,7 +5338,7 @@ msgid "Invoice / reference"
 msgstr "Fatura / referenca"
 
 #: apps/inventory/views.py:221 apps/outlets/loyalty_views.py:74
-#: apps/outlets/printing.py:314 apps/staff/views.py:130
+#: apps/outlets/printing.py:316 apps/staff/views.py:130
 #: templates/inventory/count_form.html:34 templates/inventory/counts.html:13
 #: templates/inventory/transfer_send.html:9
 #: templates/staff/person_hours.html:21
@@ -6472,33 +6543,37 @@ msgstr "Kusuri"
 msgid "Signature"
 msgstr "Nënshkrimi"
 
-#: apps/outlets/printing.py:282 templates/fiscal/_block.html:4
+#: apps/outlets/printing.py:280 templates/fiscal/_block.html:12
+msgid "Fiscal codes are being issued…"
+msgstr "Kodet fiskale po lëshohen…"
+
+#: apps/outlets/printing.py:284 templates/fiscal/_block.html:4
 #: templates/fiscal/documents.html:22
 msgid "Invoice no."
 msgstr "Nr. i faturës"
 
-#: apps/outlets/printing.py:284 templates/fiscal/_block.html:6
+#: apps/outlets/printing.py:286 templates/fiscal/_block.html:6
 msgid "will be added when the connection returns"
 msgstr "do të shtohet kur të kthehet lidhja"
 
-#: apps/outlets/printing.py:285 templates/fiscal/_block.html:8
+#: apps/outlets/printing.py:287 templates/fiscal/_block.html:8
 msgid "Operator"
 msgstr "Operatori"
 
-#: apps/outlets/printing.py:287 templates/fiscal/_block.html:9
+#: apps/outlets/printing.py:289 templates/fiscal/_block.html:9
 msgid "TEST – not valid for tax"
 msgstr "PROVË – jo e vlefshme për tatimet"
 
-#: apps/outlets/printing.py:289 templates/outlets/receipt.html:82
+#: apps/outlets/printing.py:291 templates/outlets/receipt.html:82
 msgid "This is not a fiscal receipt."
 msgstr "Ky nuk është kupon fiskal."
 
-#: apps/outlets/printing.py:291 templates/frontdesk/invoice.html:53
+#: apps/outlets/printing.py:293 templates/frontdesk/invoice.html:53
 #: templates/outlets/receipt.html:82
 msgid "Internal receipt"
 msgstr "Kupon i brendshëm"
 
-#: apps/outlets/printing.py:329
+#: apps/outlets/printing.py:331
 msgid "Test print OK"
 msgstr "Printimi provë OK"
 
@@ -7501,7 +7576,7 @@ msgstr "Orë të planifikuara"
 msgid "Difference"
 msgstr "Diferenca"
 
-#: apps/staff/views.py:121 templates/core/settings_hub.html:419
+#: apps/staff/views.py:121 templates/core/settings_hub.html:441
 #: templates/staff/attendance.html:36
 msgid "Late"
 msgstr "Me vonesë"
@@ -7720,8 +7795,8 @@ msgstr "Hiq PIN-in"
 #: templates/core/settings_hub.html:269 templates/core/settings_hub.html:280
 #: templates/core/settings_hub.html:290 templates/core/settings_hub.html:308
 #: templates/core/settings_hub.html:325 templates/core/settings_hub.html:338
-#: templates/core/settings_hub.html:365 templates/core/settings_hub.html:380
-#: templates/core/settings_hub.html:440 templates/finance/account_form.html:13
+#: templates/core/settings_hub.html:373 templates/core/settings_hub.html:402
+#: templates/core/settings_hub.html:462 templates/finance/account_form.html:13
 #: templates/finance/expense_form.html:11
 #: templates/frontdesk/channel_manager.html:40
 #: templates/frontdesk/guest_form.html:8
@@ -9150,7 +9225,7 @@ msgid "Import"
 msgstr "Importo"
 
 #: templates/core/import_preview.html:6 templates/core/settings_hub.html:25
-#: templates/core/settings_hub.html:398
+#: templates/core/settings_hub.html:420
 msgid "Import from Excel"
 msgstr "Importo nga Excel"
 
@@ -9194,8 +9269,8 @@ msgstr[0] "Importo %(n)s rresht"
 msgstr[1] "Importo %(n)s rreshta"
 
 #: templates/core/restore_confirm.html:3
-#: templates/core/restore_password.html:3 templates/core/settings_hub.html:450
-#: templates/core/settings_hub.html:496
+#: templates/core/restore_password.html:3 templates/core/settings_hub.html:472
+#: templates/core/settings_hub.html:518
 msgid "Restore"
 msgstr "Rikthe"
 
@@ -9321,7 +9396,7 @@ msgstr "Arkat e përbashkëta & PIN"
 msgid "Loyalty & gift vouchers"
 msgstr "Besnikëria & kuponat dhuratë"
 
-#: templates/core/settings_hub.html:24 templates/core/settings_hub.html:370
+#: templates/core/settings_hub.html:24 templates/core/settings_hub.html:392
 msgid "Card payments"
 msgstr "Pagesat me kartë"
 
@@ -9956,22 +10031,18 @@ msgstr "Dërgo tani"
 msgid "Test system"
 msgstr "Sistemi provë"
 
-#: templates/core/settings_hub.html:350 templates/core/settings_hub.html:370
+#: templates/core/settings_hub.html:350 templates/core/settings_hub.html:392
 #: templates/fiscal/documents.html:7
 msgid "Live"
 msgstr "Në punë reale"
 
 #: templates/core/settings_hub.html:352
 msgid ""
-"InnKeeper sends every paid bill and every guest bill directly to the tax "
-"authority (DPT), signed with your certificate, and prints the NSLF, NIVF and"
-" QR code on it. Without internet the receipt is printed with its NSLF and "
-"sent automatically later (within 48 hours)."
+"Every paid bill and every guest bill is fiscalized and printed with its "
+"NSLF, NIVF and QR code. Without internet it is sent automatically later."
 msgstr ""
-"InnKeeper dërgon çdo faturë të paguar dhe çdo faturë mysafiri drejtpërdrejt "
-"te tatimet (DPT), të nënshkruar me certifikatën tuaj, dhe printon mbi të "
-"NSLF, NIVF dhe kodin QR. Pa internet kuponi printohet me NSLF dhe dërgohet "
-"automatikisht më vonë (brenda 48 orëve)."
+"Çdo faturë e paguar dhe çdo faturë mysafiri fiskalizohet dhe printohet me "
+"NSLF, NIVF dhe kodin QR. Pa internet dërgohet automatikisht më vonë."
 
 #: templates/core/settings_hub.html:353
 msgid "Certified software required."
@@ -9979,29 +10050,73 @@ msgstr "Kërkohet softuer i certifikuar."
 
 #: templates/core/settings_hub.html:353
 msgid ""
-"In Albania, software that issues fiscal receipts must first be certified by "
-"AKSHI and the tax office (VKM 239/2020), which gives its software and "
-"maintainer codes. InnKeeper is not certified yet: use the tax authority's "
-"test system, or the codes of a certified fiscal provider that has taken "
-"InnKeeper on. Without a certified software code the tax office rejects every"
-" receipt (error 42)."
+"In Albania, software that issues fiscal receipts must be certified by AKSHI "
+"and the tax office (VKM 239/2020). InnKeeper is not certified, so for real "
+"receipts choose “Through fature.al”: fature.al is a certified provider and "
+"signs and registers each sale under its own certification. Sending directly "
+"to the tax authority works only on its test system, or with the codes of a "
+"certified software."
 msgstr ""
-"Në Shqipëri, softueri që lëshon kupona fiskalë duhet të certifikohet më parë"
-" nga AKSHI dhe tatimet (VKM 239/2020), që i japin kodet e softuerit dhe të "
-"mirëmbajtësit. InnKeeper nuk është ende i certifikuar: përdorni sistemin "
-"test të tatimeve, ose kodet e një ofruesi fiskal të certifikuar që e ka "
-"marrë përsipër InnKeeper-in. Pa një kod softueri të certifikuar, tatimet "
-"refuzojnë çdo kupon (gabimi 42)."
+"Në Shqipëri, softueri që lëshon kupona fiskalë duhet të certifikohet nga "
+"AKSHI dhe tatimet (VKM 239/2020). InnKeeper nuk është i certifikuar, ndaj "
+"për kupona të vërtetë zgjidhni “Përmes fature.al”: fature.al është ofrues i "
+"certifikuar dhe e nënshkruan dhe e regjistron çdo shitje me certifikimin e "
+"vet. Dërgimi direkt te tatimet funksionon vetëm në sistemin test, ose me "
+"kodet e një softueri të certifikuar."
 
 #: templates/core/settings_hub.html:354
 msgid "Certificate"
 msgstr "Certifikata"
 
 #: templates/core/settings_hub.html:356
+msgid "How do I connect fature.al?"
+msgstr "Si ta lidh fature.al?"
+
+#: templates/core/settings_hub.html:358
+msgid ""
+"Open an account at fature.al (there is a free 7-day trial) and set up your "
+"business there: the electronic seal certificate, business unit, cash "
+"register and operator."
+msgstr ""
+"Hapni një llogari në fature.al (ka provë falas 7-ditore) dhe vendosni aty "
+"biznesin tuaj: certifikatën e vulës elektronike, njësinë e biznesit, arkën "
+"dhe operatorin."
+
+#: templates/core/settings_hub.html:359
+msgid ""
+"In fature.al, create an API token (Settings → API tokens) and ask fature.al "
+"for a client id and client secret for InnKeeper."
+msgstr ""
+"Në fature.al krijoni një token API (Cilësimet → API tokens) dhe kërkojini "
+"fature.al një client id dhe client secret për InnKeeper."
+
+#: templates/core/settings_hub.html:360
+msgid ""
+"Paste the three keys here, keep “Use the tax authority's test system” on (it"
+" uses demo.fature.al, where invoices have no fiscal value) and make a few "
+"sales: they must appear as Registered under Finance → Fiscal. Then turn it "
+"off to go live."
+msgstr ""
+"Kopjoni këtu tre çelësat, mbani të ndezur “Përdor sistemin provë të "
+"tatimeve” (përdor demo.fature.al, ku faturat nuk kanë vlerë fiskale) dhe "
+"bëni disa shitje: duhet të shfaqen si “I regjistruar” te Financa → "
+"Fiskalizimi. Pastaj fikeni për të filluar me të vërtetë."
+
+#: templates/core/settings_hub.html:361
+msgid ""
+"fature.al keeps its own copy of every invoice and reports. Cash taken in or "
+"out during the day is recorded in fature.al; InnKeeper reports the opening "
+"cash."
+msgstr ""
+"fature.al mban kopjen e vet të çdo fature dhe raportet. Paratë e futura ose "
+"të nxjerra gjatë ditës regjistrohen në fature.al; InnKeeper raporton "
+"gjendjen fillestare të arkës."
+
+#: templates/core/settings_hub.html:364
 msgid "Where do I get these codes?"
 msgstr "Ku i marr këto kode?"
 
-#: templates/core/settings_hub.html:358
+#: templates/core/settings_hub.html:366
 msgid ""
 "Apply for the electronic seal certificate for fiscalization (via e-Albania) "
 "and download the .p12 file."
@@ -10009,7 +10124,7 @@ msgstr ""
 "Aplikoni për certifikatën e vulës elektronike për fiskalizim (në e-Albania) "
 "dhe shkarkoni skedarin .p12."
 
-#: templates/core/settings_hub.html:359
+#: templates/core/settings_hub.html:367
 msgid ""
 "The software and maintainer codes come only with a certified fiscal software"
 " (see the notice above). With them, register in the tax authority's self-"
@@ -10021,7 +10136,7 @@ msgstr ""
 "care të tatimeve njësinë e biznesit (ambientin), çdo arkë (TCR) dhe çdo "
 "operator, dhe kopjoni kodet këtu."
 
-#: templates/core/settings_hub.html:360
+#: templates/core/settings_hub.html:368
 msgid ""
 "Keep “Use the tax authority's test system” on and make a few sales: they "
 "must appear as Registered under Finance → Fiscal. Then turn it off to go "
@@ -10031,7 +10146,7 @@ msgstr ""
 "duhet të shfaqen si “I regjistruar” te Financa → Fiskalizimi. Pastaj "
 "çaktivizojeni për të kaluar në punë reale."
 
-#: templates/core/settings_hub.html:361
+#: templates/core/settings_hub.html:369
 msgid ""
 "Give every staff member who takes payments their own operator code (Staff → "
 "edit). Outlets with their own cash register get their own TCR code (Outlets "
@@ -10041,11 +10156,11 @@ msgstr ""
 " → ndrysho). Pikat me arkë të veten marrin kodin e tyre TCR (Pikat & menutë "
 "→ ndrysho)."
 
-#: templates/core/settings_hub.html:370
+#: templates/core/settings_hub.html:392
 msgid "Test mode"
 msgstr "Mënyra provë"
 
-#: templates/core/settings_hub.html:372
+#: templates/core/settings_hub.html:394
 msgid ""
 "Guests pay deposits and bills by card on the secure page of your payment "
 "provider. InnKeeper never sees card numbers. The money goes to your provider"
@@ -10056,11 +10171,11 @@ msgstr ""
 "në llogarinë tuaj te ofruesi dhe shfaqen në faturën e mysafirit si “Pagesë "
 "online me kartë”."
 
-#: templates/core/settings_hub.html:374
+#: templates/core/settings_hub.html:396
 msgid "Which provider?"
 msgstr "Cili ofrues?"
 
-#: templates/core/settings_hub.html:375
+#: templates/core/settings_hub.html:397
 msgid ""
 "Albanian provider, accepts Albanian businesses (NUIS). Open a POK Business "
 "account, then ask POK for SDK API keys (key ID and secret) and your merchant"
@@ -10070,7 +10185,7 @@ msgstr ""
 "Business, pastaj kërkoni nga POK çelësat SDK API (key ID dhe secret) dhe ID-"
 "në e tregtarit. Mbështet ALL dhe EUR."
 
-#: templates/core/settings_hub.html:376
+#: templates/core/settings_hub.html:398
 msgid ""
 "European provider with an office in Albania. Open a business account, create"
 " a project for your website, and copy the project ID and project password."
@@ -10078,7 +10193,7 @@ msgstr ""
 "Ofrues evropian me zyrë në Shqipëri. Hapni një llogari biznesi, krijoni një "
 "projekt për faqen tuaj dhe kopjoni ID-në dhe fjalëkalimin e projektit."
 
-#: templates/core/settings_hub.html:377
+#: templates/core/settings_hub.html:399
 msgid ""
 "Payment confirmations reach InnKeeper over the internet, so the public web "
 "address (Settings → Online booking) must be set and reachable. Try "
@@ -10088,7 +10203,7 @@ msgstr ""
 "publike (Cilësimet → Rezervimi online) duhet të jetë e vendosur dhe e "
 "arritshme. Provoni gjithçka fillimisht në mënyrën provë."
 
-#: templates/core/settings_hub.html:400
+#: templates/core/settings_hub.html:422
 msgid ""
 "Bring in your menu, stock list or guest list from a spreadsheet instead of "
 "typing it. Download the Excel template, fill it in (one row per item), save "
@@ -10102,28 +10217,28 @@ msgstr ""
 "shihni një parapamje përpara se të ruhet diçka. Artikujt me të njëjtin emër "
 "përditësohen, asgjë nuk fshihet."
 
-#: templates/core/settings_hub.html:402 templates/core/settings_hub.html:408
+#: templates/core/settings_hub.html:424 templates/core/settings_hub.html:430
 #: templates/inventory/item_detail.html:18
 msgid "What"
 msgstr "Çfarë"
 
-#: templates/core/settings_hub.html:403
+#: templates/core/settings_hub.html:425
 msgid "File (Excel .xlsx or .csv)"
 msgstr "Skedari (Excel .xlsx ose .csv)"
 
-#: templates/core/settings_hub.html:404
+#: templates/core/settings_hub.html:426
 msgid "Show preview"
 msgstr "Shfaq parapamjen"
 
-#: templates/core/settings_hub.html:408
+#: templates/core/settings_hub.html:430
 msgid "Columns"
 msgstr "Kolonat"
 
-#: templates/core/settings_hub.html:410
+#: templates/core/settings_hub.html:432
 msgid "Excel template"
 msgstr "Shablloni Excel"
 
-#: templates/core/settings_hub.html:413
+#: templates/core/settings_hub.html:435
 msgid ""
 "Bold columns are required. Albanian column names (emri, çmimi, kategoria…) "
 "work too."
@@ -10131,28 +10246,28 @@ msgstr ""
 "Kolonat me shkronja të trasha janë të detyrueshme. Funksionojnë edhe emrat "
 "shqip (emri, çmimi, kategoria…)."
 
-#: templates/core/settings_hub.html:418
+#: templates/core/settings_hub.html:440
 msgid "Automatic copies to another place"
 msgstr "Kopje automatike në një vend tjetër"
 
-#: templates/core/settings_hub.html:419
+#: templates/core/settings_hub.html:441
 msgid "Working"
 msgstr "Po funksionon"
 
-#: templates/core/settings_hub.html:419
+#: templates/core/settings_hub.html:441
 msgid "Not working"
 msgstr "Nuk funksionon"
 
-#: templates/core/settings_hub.html:419
+#: templates/core/settings_hub.html:441
 msgid "Waiting for the first copy"
 msgstr "Në pritje të kopjes së parë"
 
-#: templates/core/settings_hub.html:419 templates/outlets/menu_admin.html:38
+#: templates/core/settings_hub.html:441 templates/outlets/menu_admin.html:38
 #: templates/outlets/printers.html:22
 msgid "Off"
 msgstr "Joaktiv"
 
-#: templates/core/settings_hub.html:421
+#: templates/core/settings_hub.html:443
 msgid ""
 "Your data lives on this computer. If it breaks, is stolen or the disk fails,"
 " everything is gone unless a copy is somewhere else. InnKeeper can keep a "
@@ -10164,23 +10279,23 @@ msgstr ""
 "mund të mbajë një kopje të plotë në USB ose në një dosje cloud (OneDrive, "
 "Google Drive, Dropbox) dhe ta përditësojë automatikisht."
 
-#: templates/core/settings_hub.html:424
+#: templates/core/settings_hub.html:446
 msgid "Last copy"
 msgstr "Kopja e fundit"
 
-#: templates/core/settings_hub.html:424
+#: templates/core/settings_hub.html:446
 msgid "No copy has been written yet."
 msgstr "Ende nuk është shkruar asnjë kopje."
 
-#: templates/core/settings_hub.html:430
+#: templates/core/settings_hub.html:452
 msgid "Found on this computer:"
 msgstr "U gjetën në këtë kompjuter:"
 
-#: templates/core/settings_hub.html:432
+#: templates/core/settings_hub.html:454
 msgid "Which folder should I choose?"
 msgstr "Cilën dosje të zgjedh?"
 
-#: templates/core/settings_hub.html:434
+#: templates/core/settings_hub.html:456
 msgid ""
 "Cloud (best): install OneDrive, Google Drive or Dropbox on this computer and"
 " sign in. Choose a folder inside it, for example "
@@ -10193,7 +10308,7 @@ msgstr ""
 "C:\\Users\\Emri\\OneDrive\\InnKeeper. Kopjet shkojnë vetë në cloud dhe "
 "presin aty edhe kur nuk ka internet. Vendosni një fjalëkalim për kopjet."
 
-#: templates/core/settings_hub.html:435
+#: templates/core/settings_hub.html:457
 msgid ""
 "USB drive: plug it in and choose it, for example E:\\InnKeeper. Leave it "
 "plugged in; take it home now and then and bring another one. If it is "
@@ -10203,13 +10318,13 @@ msgstr ""
 "here merreni në shtëpi dhe sillni një tjetër. Nëse mungon, InnKeeper ju "
 "paralajmëron në panel."
 
-#: templates/core/settings_hub.html:436
+#: templates/core/settings_hub.html:458
 msgid "Network drive (NAS) or another computer's shared folder work too."
 msgstr ""
 "Funksionon edhe një disk rrjeti (NAS) ose një dosje e ndarë e një kompjuteri"
 " tjetër."
 
-#: templates/core/settings_hub.html:438
+#: templates/core/settings_hub.html:460
 msgid ""
 "Each copy is a full backup. InnKeeper keeps every copy from the last two "
 "days, one per day for two months and one per month after that."
@@ -10217,15 +10332,15 @@ msgstr ""
 "Çdo kopje është një kopje rezervë e plotë. InnKeeper mban çdo kopje të dy "
 "ditëve të fundit, një në ditë për dy muaj dhe një në muaj më pas."
 
-#: templates/core/settings_hub.html:445
+#: templates/core/settings_hub.html:467
 msgid "Copy now"
 msgstr "Kopjo tani"
 
-#: templates/core/settings_hub.html:462
+#: templates/core/settings_hub.html:484
 msgid "Full backup"
 msgstr "Kopje e plotë"
 
-#: templates/core/settings_hub.html:464
+#: templates/core/settings_hub.html:486
 msgid ""
 "Everything: settings, rooms, menus, staff accounts, guests, bills, receipts "
 "and expenses. Use it to move to a new computer or to keep a safe copy."
@@ -10234,7 +10349,7 @@ msgstr ""
 "llogaritë, kuponat dhe shpenzimet. Përdoreni për të kaluar në kompjuter "
 "tjetër ose për të mbajtur një kopje të sigurt."
 
-#: templates/core/settings_hub.html:465
+#: templates/core/settings_hub.html:487
 msgid ""
 "The file contains guests' personal data and encrypted passwords. Keep it "
 "somewhere safe."
@@ -10242,19 +10357,19 @@ msgstr ""
 "Skedari përmban të dhëna personale të mysafirëve dhe fjalëkalime të "
 "enkriptuara. Ruajeni në vend të sigurt."
 
-#: templates/core/settings_hub.html:468
+#: templates/core/settings_hub.html:490
 msgid "Download full backup"
 msgstr "Shkarko kopjen e plotë"
 
-#: templates/core/settings_hub.html:469
+#: templates/core/settings_hub.html:491
 msgid "Save a copy on this server"
 msgstr "Ruaj një kopje në këtë server"
 
-#: templates/core/settings_hub.html:473
+#: templates/core/settings_hub.html:495
 msgid "Settings only"
 msgstr "Vetëm cilësimet"
 
-#: templates/core/settings_hub.html:475
+#: templates/core/settings_hub.html:497
 msgid ""
 "Business details, rooms and rates, outlets, menus, tables and floor plans — "
 "no guests or money. Use it to set up a second location or start fresh with "
@@ -10264,19 +10379,19 @@ msgstr ""
 " e sallës — pa mysafirë dhe para. Përdoreni për një vendndodhje të dytë ose "
 "për të nisur nga e para me të njëjtin konfigurim."
 
-#: templates/core/settings_hub.html:477
+#: templates/core/settings_hub.html:499
 msgid "Download settings"
 msgstr "Shkarko cilësimet"
 
-#: templates/core/settings_hub.html:482
+#: templates/core/settings_hub.html:504
 msgid "Restore or import"
 msgstr "Rikthe ose importo"
 
-#: templates/core/settings_hub.html:485
+#: templates/core/settings_hub.html:507
 msgid "Check file"
 msgstr "Kontrollo skedarin"
 
-#: templates/core/settings_hub.html:487
+#: templates/core/settings_hub.html:509
 msgid ""
 "You'll see what's inside the file before anything changes. Restoring a full "
 "backup replaces all current data; a copy of the current data is saved first."
@@ -10285,15 +10400,15 @@ msgstr ""
 "një kopjeje të plotë zëvendëson të gjitha të dhënat aktuale; fillimisht "
 "ruhet një kopje e tyre."
 
-#: templates/core/settings_hub.html:491
+#: templates/core/settings_hub.html:513
 msgid "Backups on this server"
 msgstr "Kopjet rezervë në këtë server"
 
-#: templates/core/settings_hub.html:498
+#: templates/core/settings_hub.html:520
 msgid "No backups saved yet."
 msgstr "Ende asnjë kopje rezervë."
 
-#: templates/core/settings_hub.html:502
+#: templates/core/settings_hub.html:524
 msgid ""
 "The Windows app makes an automatic backup every day. On a server, schedule: "
 "python manage.py backup"
@@ -11303,10 +11418,6 @@ msgstr ""
 "Shumën, kush paguan dhe afatin i vendos këshilli bashkiak; verifikojini me "
 "zyrën e taksave të bashkisë. Ndryshoni shumën te Cilësimet → Taksa e "
 "turizmit."
-
-#: templates/fiscal/_block.html:12
-msgid "Fiscal codes are being issued…"
-msgstr "Kodet fiskale po lëshohen…"
 
 #: templates/fiscal/documents.html:6
 msgid "Fiscal receipts & invoices"

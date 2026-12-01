@@ -21,7 +21,7 @@ from django.utils.translation import gettext as _
 
 from apps.core.models import HotelSettings, audit
 
-from . import cis, ubl
+from . import cis, fature, ubl
 from .buyer import payload as buyer_payload
 from .models import CashDeposit, FiscalCounter, FiscalDocument
 from .signing import Certificate, CertificateError, iic
@@ -125,7 +125,8 @@ def create_document(
     buyer: dict | None = None,
 ) -> FiscalDocument:
     hs = HotelSettings.load()
-    cert = Certificate.from_settings(hs)
+    provider = hs.fiscal_provider == fature.PROVIDER
+    cert = None if provider else Certificate.from_settings(hs)
     for x in lines:
         x["name"] = _clean_text(x["name"]) or "-"
     calc = cis.totals(
@@ -156,12 +157,17 @@ def create_document(
     )
     issued = cis.now_str()
     year = int(issued[:4])
+    if provider:
+        tcr = tcr or fature.PROVIDER  # the provider knows the real cash register; it answers with its code
     ord_num = FiscalCounter.next(tcr, year)
     operator = _operator(hs, user)
     nuis = hs.tax_id.strip()
-    code, signature = iic(
-        cert, [nuis, issued, str(ord_num), hs.fiscal_business_unit, tcr, hs.fiscal_software_code, cis.money(total)]
-    )
+    if provider:  # the provider signs: the NSLF comes back in its answer
+        code, signature = "", ""
+    else:
+        code, signature = iic(
+            cert, [nuis, issued, str(ord_num), hs.fiscal_business_unit, tcr, hs.fiscal_software_code, cis.money(total)]
+        )
     payload = {
         "nuis": nuis,
         "in_vat": hs.charges_vat,
@@ -185,6 +191,7 @@ def create_document(
             "corrects": {"iic": corrects.iic, "issue_datetime": corrects.issue_datetime} if corrects else None,
             "is_einvoice": is_einvoice,
         },
+        "provider": fature.PROVIDER if provider else "",
     }
     doc = FiscalDocument.objects.create(
         kind=kind,
@@ -215,6 +222,8 @@ def transmit(doc: FiscalDocument) -> FiscalDocument:
     """Send a document to the tax authority. Never raises: the result is in doc.status / doc.last_error."""
     if doc.status == FiscalDocument.Status.REGISTERED:
         return doc
+    if (doc.payload or {}).get("provider") == fature.PROVIDER:
+        return _transmit_provider(doc)
     global _offline_until
     hs = HotelSettings.load()
     try:
@@ -258,11 +267,73 @@ def transmit(doc: FiscalDocument) -> FiscalDocument:
 EINVOICE_PENDING, EINVOICE_REGISTERED, EINVOICE_FAILED = "pending", "registered", "failed"
 
 
+def _transmit_provider(doc: FiscalDocument) -> FiscalDocument:
+    """Send a document through fature.al. Never raises: the result is in doc.status / doc.last_error."""
+    hs = HotelSettings.load()
+    try:
+        if doc.kind == FiscalDocument.Kind.CORRECTION and doc.corrects_id:
+            try:
+                res = fature.cancel(doc.corrects, hs)
+            except cis.CISError as e:
+                if e.code != "422":
+                    raise
+                res = fature.correction_of(doc.corrects, hs)  # already reversed (an earlier try got through)
+        else:
+            res = fature.register(doc, hs)
+    except cis.CISUnavailable as e:
+        doc.was_offline = True
+        doc.last_error = _("No connection to fature.al (%(e)s). It will be sent automatically.") % {"e": e}
+    except cis.CISError as e:
+        doc.status = FiscalDocument.Status.FAILED
+        doc.last_error = _explain(e)
+        log.warning("Fiscal document %s rejected by fature.al: %s", doc.inv_num, doc.last_error)
+    except Exception as e:  # never block the queue
+        doc.status = FiscalDocument.Status.FAILED
+        doc.last_error = f"{type(e).__name__}: {e}"[:500]
+        log.exception("Fiscal document %s could not be sent to fature.al", doc.inv_num)
+    else:
+        doc.provider_ref = res["id"] or doc.provider_ref
+        doc.iic = (res["iic"] or doc.iic)[:32]
+        doc.inv_num = (res["number"] or doc.inv_num)[:60]
+        doc.tcr_code = (res["tcr"] or doc.tcr_code)[:20]
+        doc.business_unit = (res["business_unit"] or doc.business_unit)[:20]
+        doc.operator_code = (res["operator"] or doc.operator_code)[:20]
+        doc.provider_verify_url = (res["verify_url"] or doc.provider_verify_url)[:500]
+        if doc.is_einvoice and res["eic"]:
+            doc.eic, doc.einvoice_status, doc.einvoice_error = res["eic"][:40], EINVOICE_REGISTERED, ""
+        if res["fic"]:
+            doc.status, doc.fic, doc.last_error, doc.registered_at = (
+                FiscalDocument.Status.REGISTERED, res["fic"][:40], "", timezone.now(),
+            )
+        else:  # saved by fature.al, the tax office didn't answer yet: fature.al keeps trying, we check again
+            doc.was_offline = True
+            doc.last_error = _("fature.al saved it and is waiting for the tax authority. It is checked again automatically.")
+    doc.attempts += 1
+    doc.save(update_fields=[
+        "status", "fic", "last_error", "registered_at", "was_offline", "attempts", "iic", "inv_num", "tcr_code",
+        "business_unit", "operator_code", "provider_ref", "provider_verify_url", "eic", "einvoice_status", "einvoice_error",
+    ])
+    if doc.status == FiscalDocument.Status.REGISTERED:
+        audit(doc.created_by, "fiscal.provider", f"{doc.inv_num} NIVF {doc.fic} via fature.al", doc)
+    return doc
+
+
 def send_einvoice(doc: FiscalDocument) -> FiscalDocument:
     """Register the electronic invoice of a fiscalized invoice. Never raises: see doc.einvoice_status."""
     if not doc.is_einvoice or doc.einvoice_status == EINVOICE_REGISTERED or not doc.fic:
         return doc
     hs = HotelSettings.load()
+    if (doc.payload or {}).get("provider") == fature.PROVIDER:  # fature.al delivers it; we only read the EIC
+        try:
+            eic = fature.details(doc, hs)["eic"]
+        except (cis.CISUnavailable, cis.CISError) as e:
+            doc.einvoice_error = str(e)[:500]
+            eic = ""
+        if eic:
+            doc.eic, doc.einvoice_status, doc.einvoice_error = eic[:40], EINVOICE_REGISTERED, ""
+        doc.einvoice_attempts += 1
+        doc.save(update_fields=["eic", "einvoice_status", "einvoice_error", "einvoice_attempts"])
+        return doc
     try:
         cert = Certificate.from_settings(hs)
         invoice = ubl.signed_bytes(doc.payload, doc.fic, cert, iban=hs.bank_iban, due_days=hs.einvoice_due_days)
@@ -364,6 +435,8 @@ def ensure_initial_deposit(
     tcr: str, user, *, cert: Certificate | None = None, amount: Decimal | None = None
 ) -> CashDeposit:
     today = timezone.localdate()
+    if HotelSettings.load().fiscal_provider == fature.PROVIDER:
+        return None  # fature.al opens the day by itself with the first cash sale
     existing = CashDeposit.objects.filter(
         business_date=today,
         tcr_code=tcr,
@@ -404,7 +477,8 @@ def register_cash(
     tcr: str, operation: str, amount: Decimal, user, *, cert=None, raise_unavailable=False
 ) -> CashDeposit:
     hs = HotelSettings.load()
-    cert = cert or Certificate.from_settings(hs)
+    provider = hs.fiscal_provider == fature.PROVIDER
+    cert = None if provider else (cert or Certificate.from_settings(hs))
     when = cis.now_str()
     amount = Decimal(amount)
     if (hs.currency or "ALL").upper() != "ALL" and hs.fiscal_exchange_rate:
@@ -418,6 +492,19 @@ def register_cash(
         test=hs.fiscal_test,
         created_by=user if getattr(user, "is_authenticated", False) else None,
     )
+    if provider:
+        if operation != CashDeposit.Operation.INITIAL:
+            dep.status = "failed"
+            dep.last_error = _("Through fature.al only the opening cash is reported from InnKeeper. Record cash taken in or out in fature.al.")
+        else:
+            try:
+                fature.open_balance(dep.amount, hs)
+                dep.status = "registered"
+            except (cis.CISUnavailable, cis.CISError) as e:
+                dep.status, dep.last_error = "failed", _explain(e)
+        dep.save()
+        audit(user, "fiscal.cash", f"{tcr} {operation} {dep.amount} {dep.status} via fature.al", dep)
+        return dep
     xml = cis.cash_deposit_request(
         nuis=hs.tax_id.strip(), tcr=tcr, operation=operation, amount=dep.amount, when=when, cert=cert
     )

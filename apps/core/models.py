@@ -364,6 +364,24 @@ class HotelSettings(models.Model):
     fiscal_test = models.BooleanField(
         _("use the tax authority's test system"), default=True, help_text=_("Turn off only when going live.")
     )
+    fiscal_provider = models.CharField(
+        _("how receipts are fiscalized"),
+        max_length=12,
+        blank=True,
+        choices=[
+            ("fature", _("Through fature.al (certified provider)")),
+            ("", _("Directly to the tax authority (needs certified software codes)")),
+        ],
+        default="",
+        help_text=_("InnKeeper is not certified software. Through a certified provider, the provider signs and registers each sale under its own certification."),
+    )
+    fature_token = models.CharField(
+        _("fature.al API token"), max_length=200, blank=True, help_text=_("In fature.al: Settings → API tokens.")
+    )
+    fature_client_id = models.CharField(
+        _("fature.al client id"), max_length=100, blank=True, help_text=_("Starts with ft_id_. fature.al gives it to InnKeeper's users on request.")
+    )
+    fature_client_secret = models.CharField(_("fature.al client secret"), max_length=200, blank=True, help_text=_("Starts with ft_sk_."))
     fiscal_business_unit = models.CharField(
         _("business unit code"), max_length=20, blank=True, help_text=_("From the self-care portal, e.g. ab123cd456.")
     )
@@ -532,6 +550,10 @@ class HotelSettings(models.Model):
 
     @property
     def fiscal_configured(self) -> bool:
+        if self.fiscal_provider == "fature":
+            return bool(
+                self.fiscal_on and self.tax_id and self.fature_token and self.fature_client_id and self.fature_client_secret
+            )
         return bool(
             self.fiscal_on
             and self.tax_id

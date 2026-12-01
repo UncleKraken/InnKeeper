@@ -276,7 +276,9 @@ def _receipt_document(order, printer: Printer, *, open_drawer: bool, language: s
     if hs.receipt_footer:
         r.rule().wrap(hs.receipt_footer, align="center")
     fdoc = order.fiscal_documents.order_by("created_at").first()
-    if fdoc:
+    if fdoc and not fdoc.iic:  # sent through a provider that hasn't answered yet
+        r.rule().text(_("Fiscal codes are being issued…"), align="center")
+    elif fdoc:
         r.rule()
         r.qr(fdoc.verify_url, size=4 if printer.paper_width < 80 else 5)
         r.text(_("Invoice no.") + f" {fdoc.inv_num}", align="center")

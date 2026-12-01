@@ -320,6 +320,10 @@ class FiscalSettingsForm(StyledFormMixin, forms.ModelForm):
         fields = [
             "fiscal_enabled",
             "fiscal_test",
+            "fiscal_provider",
+            "fature_token",
+            "fature_client_id",
+            "fature_client_secret",
             "fiscal_business_unit",
             "fiscal_tcr_code",
             "fiscal_software_code",
@@ -333,7 +337,11 @@ class FiscalSettingsForm(StyledFormMixin, forms.ModelForm):
             "certificate_file",
             "fiscal_certificate_password",
         ]
-        widgets = {"fiscal_certificate_password": forms.PasswordInput(render_value=True)}
+        widgets = {
+            "fiscal_certificate_password": forms.PasswordInput(render_value=True),
+            "fature_token": forms.PasswordInput(render_value=True),
+            "fature_client_secret": forms.PasswordInput(render_value=True),
+        }
 
     def clean_bank_iban(self):
         """Spaces are fine when typing; the check digits catch a mistyped number (ISO 13616, mod 97)."""
@@ -372,11 +380,17 @@ class FiscalSettingsForm(StyledFormMixin, forms.ModelForm):
                 raise forms.ValidationError(_("Remove the sample data first (the banner at the top), then set up your own business."))
             if not self.instance.tax_id:
                 raise forms.ValidationError(_("Enter the NIPT in Business details first."))
-            for f in ("fiscal_business_unit", "fiscal_tcr_code", "fiscal_software_code", "fiscal_operator_code"):
-                if not cleaned.get(f):
-                    self.add_error(f, _("Needed to fiscalize."))
-            if not data:
-                self.add_error("certificate_file", _("Upload the certificate."))
+            if cleaned.get("fiscal_provider") == "fature":
+                # fature.al holds the certificate and the codes; InnKeeper only needs the API keys.
+                for f in ("fature_token", "fature_client_id", "fature_client_secret"):
+                    if not (cleaned.get(f) or "").strip():
+                        self.add_error(f, _("Needed to fiscalize through fature.al."))
+            else:
+                for f in ("fiscal_business_unit", "fiscal_tcr_code", "fiscal_software_code", "fiscal_operator_code"):
+                    if not cleaned.get(f):
+                        self.add_error(f, _("Needed to fiscalize."))
+                if not data:
+                    self.add_error("certificate_file", _("Upload the certificate."))
             if (self.instance.currency or "ALL").upper() != "ALL" and not cleaned.get("fiscal_exchange_rate"):
                 self.add_error(
                     "fiscal_exchange_rate",

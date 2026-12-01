@@ -349,11 +349,19 @@
     <form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
       <div class="card-header"><h2>{% translate "Fiscalization" %}</h2>{% if hotel.fiscal_configured %}{% if hotel.fiscal_test %}{% translate "Test system" as l %}{% status_badge "warning" l %}{% else %}{% translate "Live" as l %}{% status_badge "success" l %}{% endif %}{% endif %}</div>
       <div class="card-body">
-        <p class="muted" style="margin-top:0">{% translate "InnKeeper sends every paid bill and every guest bill directly to the tax authority (DPT), signed with your certificate, and prints the NSLF, NIVF and QR code on it. Without internet the receipt is printed with its NSLF and sent automatically later (within 48 hours)." %}</p>
-        <div class="alert alert-warning" style="margin-bottom:1rem">{% icon "alert" %} <span><strong>{% translate "Certified software required." %}</strong> {% translate "In Albania, software that issues fiscal receipts must first be certified by AKSHI and the tax office (VKM 239/2020), which gives its software and maintainer codes. InnKeeper is not certified yet: use the tax authority's test system, or the codes of a certified fiscal provider that has taken InnKeeper on. Without a certified software code the tax office rejects every receipt (error 42)." %}</span></div>
+        <p class="muted" style="margin-top:0">{% translate "Every paid bill and every guest bill is fiscalized and printed with its NSLF, NIVF and QR code. Without internet it is sent automatically later." %}</p>
+        <div class="alert alert-warning" style="margin-bottom:1rem">{% icon "alert" %} <span><strong>{% translate "Certified software required." %}</strong> {% translate "In Albania, software that issues fiscal receipts must be certified by AKSHI and the tax office (VKM 239/2020). InnKeeper is not certified, so for real receipts choose “Through fature.al”: fature.al is a certified provider and signs and registers each sale under its own certification. Sending directly to the tax authority works only on its test system, or with the codes of a certified software." %}</span></div>
         {% if certificate %}<div class="alert alert-info" style="margin-bottom:1rem">{% icon "check" %} {% translate "Certificate" %}: {{ certificate.subject }} · {% translate "valid until" %} {{ certificate.not_after|date:"d.m.Y" }}</div>{% elif certificate_error %}<div class="alert alert-error" style="margin-bottom:1rem">{{ certificate_error }}</div>{% endif %}
         {% include "includes/form_fields.html" %}
-        <details class="help-body" style="margin-top:1rem"><summary>{% translate "Where do I get these codes?" %}</summary>
+        <details class="help-body" style="margin-top:1rem" data-provider="fature"><summary>{% translate "How do I connect fature.al?" %}</summary>
+          <ol>
+            <li>{% translate "Open an account at fature.al (there is a free 7-day trial) and set up your business there: the electronic seal certificate, business unit, cash register and operator." %}</li>
+            <li>{% translate "In fature.al, create an API token (Settings → API tokens) and ask fature.al for a client id and client secret for InnKeeper." %}</li>
+            <li>{% translate "Paste the three keys here, keep “Use the tax authority's test system” on (it uses demo.fature.al, where invoices have no fiscal value) and make a few sales: they must appear as Registered under Finance → Fiscal. Then turn it off to go live." %}</li>
+            <li>{% translate "fature.al keeps its own copy of every invoice and reports. Cash taken in or out during the day is recorded in fature.al; InnKeeper reports the opening cash." %}</li>
+          </ol>
+        </details>
+        <details class="help-body" style="margin-top:1rem" data-provider=""><summary>{% translate "Where do I get these codes?" %}</summary>
           <ol>
             <li>{% translate "Apply for the electronic seal certificate for fiscalization (via e-Albania) and download the .p12 file." %}</li>
             <li>{% translate "The software and maintainer codes come only with a certified fiscal software (see the notice above). With them, register in the tax authority's self-care portal the business unit (premises), each cash register (TCR) and each operator, and copy the codes here." %}</li>
@@ -364,6 +372,20 @@
       </div>
       <div class="card-footer form-actions" style="margin-top:0"><button class="btn">{% icon "check" %} {% translate "Save" %}</button></div>
     </form>
+    <script>
+    (function () {
+      var sel = document.getElementById('id_fiscal_provider'); if (!sel) return;
+      var direct = ['fiscal_business_unit', 'fiscal_tcr_code', 'fiscal_software_code', 'fiscal_maintainer_code', 'fiscal_operator_code', 'certificate_file', 'fiscal_certificate_password'];
+      function show(name, on) { var el = document.querySelector('[name="' + name + '"]'); var f = el && el.closest('.field'); if (f) f.style.display = on ? '' : 'none'; }
+      function upd() {
+        var viaFature = sel.value === 'fature';
+        direct.forEach(function (n) { show(n, !viaFature); });
+        ['fature_token', 'fature_client_id', 'fature_client_secret'].forEach(function (n) { show(n, viaFature); });
+        document.querySelectorAll('[data-provider]').forEach(function (d) { d.style.display = d.dataset.provider === sel.value ? '' : 'none'; });
+      }
+      sel.addEventListener('change', upd); upd();
+    })();
+    </script>
 
   {% elif tab == "payments" %}
     <form method="post" class="card" novalidate>{% csrf_token %}

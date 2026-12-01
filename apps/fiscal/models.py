@@ -66,6 +66,8 @@ class FiscalDocument(models.Model):
     test = models.BooleanField(default=False)
     payload = models.JSONField(default=dict)  # the data the XML is built from, so it can be re-sent unchanged
     # Electronic invoice (e-faturë) for a company paying by bank transfer: registered after the NIVF.
+    provider_ref = models.CharField(max_length=40, blank=True)  # the provider's id for this document (fature.al)
+    provider_verify_url = models.CharField(max_length=500, blank=True)  # QR link the provider returned
     eic = models.CharField(_("e-invoice code (EIC)"), max_length=40, blank=True)
     einvoice_status = models.CharField(max_length=12, blank=True)  # "" (not an e-invoice) / pending / registered / failed
     einvoice_error = models.TextField(blank=True)
@@ -98,6 +100,8 @@ class FiscalDocument(models.Model):
 
     @property
     def verify_url(self) -> str:
+        if self.provider_verify_url:
+            return self.provider_verify_url
         from .cis import verify_url
 
         return verify_url(self)

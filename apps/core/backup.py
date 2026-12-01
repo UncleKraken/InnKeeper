@@ -114,6 +114,8 @@ SETTINGS_FIELDS_SKIP = {
     "channex_api_key",
     "fiscal_certificate",
     "fiscal_certificate_password",
+    "fature_token",
+    "fature_client_secret",
     "fiscal_since",
     "summary_sent_for",
     "demo_data",

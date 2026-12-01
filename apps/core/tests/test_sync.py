@@ -44,7 +44,7 @@ class CopyTests(HotelTestCase):
         path = sync.run(force=True)
         raw = path.read_bytes()
         self.assertTrue(backup.is_encrypted(raw))
-        self.assertNotIn(b"Ana", raw)
+        self.assertNotIn(b'"model"', raw)  # no readable backup JSON (a short name could appear in the cipher text by chance)
         with self.assertRaises(backup.BackupError):
             backup.read_file(raw)
         with self.assertRaises(backup.BackupError):

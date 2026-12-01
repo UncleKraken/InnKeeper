@@ -16,7 +16,7 @@ from .signing import CertificateError
 
 def fiscal_block(doc: FiscalDocument | None) -> dict:
     """Context for templates/fiscal/_block.html (receipts and invoices)."""
-    if doc is None:
+    if doc is None or not doc.iic:  # through a provider the codes come with its answer
         return {"fdoc": None, "qr": ""}
     from apps.outlets.menu import qr_svg
 
