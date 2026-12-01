@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.35.0 — fiscalization through fature.al
+
+**Shqip**
+
+- **Fiskalizim përmes fature.al.** InnKeeper nuk është softuer i certifikuar, ndaj tani mund t'i fiskalizojë shitjet përmes fature.al, një ofrues i certifikuar që është në listën e tatimeve. Te Cilësimet → Fiskalizimi zgjidhni “Përmes fature.al” dhe kopjoni tokenin API, client id dhe client secret. fature.al i nënshkruan dhe i regjistron shitjet me certifikimin e vet, dhe InnKeeper printon kodet NSLF, NIVF dhe QR që kthen ai.
+  - Kuponat me para në dorë dhe kartë, faturat me transfertë, e-faturat për kompanitë (me NIPT), anulimi i kuponave dhe gjendja fillestare e arkës.
+  - Pa internet: shitja dërgohet sërish automatikisht me të njëjtin identifikues, pa krijuar kurrë dy fatura.
+  - Provojeni fillimisht me sistemin provë (demo.fature.al), ku faturat nuk kanë vlerë fiskale.
+- **Ekrani i kuzhinës në telefon** u kontrollua: butonat janë të mëdhenj dhe asgjë nuk del jashtë ekranit.
+- Teste të reja për faqet e pagesave me kartë dhe pastrim i kodit.
+
+**English**
+
+- **Fiscalization through fature.al.** InnKeeper is not certified software, so it can now fiscalize sales through fature.al, a certified provider on the tax office's list. In Settings → Fiscalization choose “Through fature.al” and paste the API token, client id and client secret. fature.al signs and registers each sale under its own certification, and InnKeeper prints the NSLF, NIVF and QR code it returns.
+  - Cash and card receipts, bank-transfer invoices, e-invoices for companies (with NIPT), voided receipts and the opening cash.
+  - Without internet the sale is sent again automatically with the same id, so there is never a second invoice.
+  - Try it first on the test system (demo.fature.al), where invoices have no fiscal value.
+- **Kitchen screen on a phone** checked: big buttons, nothing runs off the screen.
+- New tests for the card payment pages, and a code tidy-up.
+
+### Install or update on Windows
+1. In InnKeeper 2.7.0 or newer: **Settings → Updates → Update now**. Otherwise download **InnKeeper-Setup-2.35.0.exe** below and run it. Updating keeps all your data; a backup is made first.
+2. Windows may show "Windows protected your PC" because the installer is not code-signed. Click **More info → Run anyway** ([step-by-step guide](https://github.com/UncleKraken/InnKeeper/blob/master/docs/windows-install.md)).
+
 ## 2.34.4 — reliability: log file, tested tills, fixed build versions
 
 **Shqip**
