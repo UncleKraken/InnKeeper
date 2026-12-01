@@ -225,3 +225,103 @@ class ExpiredLinkTests(HotelTestCase):
         backup.restore_full(backup.read_file(backup.export_full()))
         self.assertEqual(PaymentLink.objects.count(), 1)
         self.assertEqual(res.departure, self.today + timedelta(days=2))
+
+
+class PaymentPagesTests(HotelTestCase):
+    """The guest's pay/return pages and reception's link buttons."""
+
+    def setUp(self):
+        from django.conf import settings
+
+        set_hs(payment_provider="pok", pok_key_id="kid", pok_key_secret="ksecret", pok_merchant_id="m-1",
+               public_url="https://hotel.example")
+        self.res = self.make_reservation(start=5)
+        self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "en"
+
+    def link(self, **kw):
+        link = services.create_link(reservation=self.res, amount=D("40.00"), purpose="deposit")
+        for k, v in kw.items():
+            setattr(link, k, v)
+        link.save()
+        return link
+
+    def test_pay_page_shows_the_amount_and_starts_checkout(self):
+        link = self.link()
+        r = self.client.get(reverse("payments:pay", args=[link.token]))
+        self.assertContains(r, "40.00")
+        with mock.patch.object(services, "start_checkout", return_value="https://pok.example/checkout/1"):
+            r = self.client.post(reverse("payments:pay", args=[link.token]))
+        self.assertEqual(r["Location"], "https://pok.example/checkout/1")
+
+    def test_pay_page_shows_a_provider_problem(self):
+        link = self.link()
+        with mock.patch.object(services, "start_checkout", side_effect=BusinessError("POK is not answering")):
+            r = self.client.post(reverse("payments:pay", args=[link.token]))
+        self.assertContains(r, "POK is not answering")
+
+    def test_return_page_asks_pok_and_records_the_payment(self):
+        link = self.link(external_id="ord-1", provider="pok")
+        paid = providers.Result(paid=True, external_id="ord-1", amount_minor=4000, currency=link.currency)
+        with mock.patch.object(providers.Pok, "check", return_value=paid):
+            self.client.get(reverse("payments:done", args=[link.token]))
+        link.refresh_from_db()
+        self.assertEqual(link.status, PaymentLink.Status.PAID)
+        self.assertTrue(Payment.objects.filter(folio__reservation=self.res, amount=D("40.00")).exists())
+
+    def test_return_page_when_pok_cannot_be_reached(self):
+        link = self.link(external_id="ord-1", provider="pok")
+        with mock.patch.object(providers.Pok, "check", side_effect=providers.ProviderError("timeout")):
+            r = self.client.get(reverse("payments:done", args=[link.token]))
+        self.assertEqual(r.status_code, 200)
+        link.refresh_from_db()
+        self.assertTrue(link.is_open)
+
+    def test_webhook_reads_the_order_back_from_pok(self):
+        link = self.link(external_id="ord-2", provider="pok")
+        url = reverse("payments:pok_webhook", args=[link.token])
+        with mock.patch.object(providers.Pok, "check", side_effect=providers.ProviderError("down")):
+            self.assertEqual(self.client.post(url, {"status": "PAID"}).status_code, 502)  # POK retries
+        paid = providers.Result(paid=True, external_id="ord-2", amount_minor=4000, currency=link.currency)
+        with mock.patch.object(providers.Pok, "check", return_value=paid):
+            self.assertEqual(self.client.post(url).content, b"OK")
+        self.assertEqual(self.client.post(reverse("payments:pok_webhook", args=["nope"])).status_code, 404)
+
+    def test_webhook_when_pok_is_no_longer_set_up(self):
+        link = self.link(external_id="ord-3", provider="pok")
+        set_hs(payment_provider="")
+        self.assertEqual(self.client.post(reverse("payments:pok_webhook", args=[link.token])).status_code, 400)
+
+    def test_reception_creates_a_link_with_bad_and_good_amounts(self):
+        self.client.login(username="desk", password=PASSWORD)
+        url = reverse("payments:create_for_reservation", args=[self.res.pk])
+        r = self.client.post(url, {"amount": "lots"}, follow=True)
+        self.assertContains(r, "above zero")
+        self.client.post(url, {"amount": "25,50", "purpose": "balance"})
+        self.assertTrue(PaymentLink.objects.filter(reservation=self.res, amount=D("25.50")).exists())
+
+    def test_reception_buttons_cancel_mark_paid_and_check(self):
+        self.client.login(username="desk", password=PASSWORD)
+        link = self.link(external_id="ord-4", provider="pok")
+        url = reverse("payments:link_action", args=[link.pk])
+        unpaid = providers.Result(paid=False, external_id="ord-4")
+        with mock.patch.object(providers.Pok, "check", return_value=unpaid):
+            r = self.client.post(url, {"action": "check"}, follow=True)
+        self.assertContains(r, "Not paid yet")
+        r = self.client.post(url, {"action": "send"}, follow=True)
+        self.assertContains(r, "No email address")
+        self.client.post(url, {"action": "cancel"})
+        link.refresh_from_db()
+        self.assertEqual(link.status, PaymentLink.Status.CANCELLED)
+        other = self.link()
+        r = self.client.post(reverse("payments:link_action", args=[other.pk]), {"action": "paid"}, follow=True)
+        self.assertContains(r, "Only a manager")  # reception can't confirm money it hasn't seen
+        self.client.login(username="boss", password=PASSWORD)
+        self.client.post(reverse("payments:link_action", args=[other.pk]), {"action": "paid"})
+        other.refresh_from_db()
+        self.assertEqual(other.status, PaymentLink.Status.PAID)
+
+    def test_waiter_cannot_create_links(self):
+        self.client.login(username="waiter", password=PASSWORD)
+        r = self.client.post(reverse("payments:create_for_reservation", args=[self.res.pk]), {"amount": "10"})
+        self.assertIn(r.status_code, (302, 403))
+        self.assertFalse(PaymentLink.objects.exists())

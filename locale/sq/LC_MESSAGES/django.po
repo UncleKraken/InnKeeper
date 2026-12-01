@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 00:21+0000\n"
+"POT-Creation-Date: 2026-12-01 00:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -369,7 +369,7 @@ msgstr ""
 msgid "Set password"
 msgstr "Vendos fjalëkalim"
 
-#: apps/core/about.py:19
+#: apps/core/about.py:18
 #, python-format
 msgid ""
 "I use InnKeeper to run my business: rooms, restaurant and bar, staff and the"
@@ -525,21 +525,21 @@ msgstr ""
 msgid "That address is not an InnKeeper."
 msgstr "Kjo adresë nuk është një InnKeeper."
 
-#: apps/core/group.py:272
+#: apps/core/group.py:271
 msgid "Removed from the group overview."
 msgstr "U hoq nga pamja e grupit."
 
-#: apps/core/group.py:279
+#: apps/core/group.py:278
 #, python-format
 msgid "Saved, but: %(error)s"
 msgstr "U ruajt, por: %(error)s"
 
-#: apps/core/group.py:281
+#: apps/core/group.py:280
 #, python-format
 msgid "Connected to %(name)s."
 msgstr "U lidh me %(name)s."
 
-#: apps/core/group.py:293
+#: apps/core/group.py:292
 msgid ""
 "New sharing key created. Paste it in the owner's InnKeeper; an older key "
 "stops working."
@@ -547,11 +547,11 @@ msgstr ""
 "U krijua një çelës i ri ndarjeje. Ngjiteni në InnKeeper-in e pronarit; "
 "çelësi i vjetër nuk punon më."
 
-#: apps/core/group.py:297
+#: apps/core/group.py:296
 msgid "This business no longer shares its summary."
 msgstr "Ky biznes nuk e ndan më përmbledhjen."
 
-#: apps/core/group.py:333 apps/core/group.py:343 apps/finance/monthly.py:161
+#: apps/core/group.py:332 apps/core/group.py:342 apps/finance/monthly.py:161
 #: apps/finance/monthly.py:168 apps/finance/reports.py:393
 #: apps/finance/reports.py:396 apps/finance/reports.py:402
 #: apps/finance/reports.py:406 templates/finance/_tabs.html:6
@@ -562,13 +562,13 @@ msgstr "Ky biznes nuk e ndan më përmbledhjen."
 msgid "Sales"
 msgstr "Shitjet"
 
-#: apps/core/group.py:333 apps/core/group.py:343 apps/finance/monthly.py:162
+#: apps/core/group.py:332 apps/core/group.py:342 apps/finance/monthly.py:162
 #: templates/finance/email_summary.html:21 templates/finance/monthly.html:24
 #: templates/finance/monthly.html:41
 msgid "Money received"
 msgstr "Para të marra"
 
-#: apps/core/group.py:333 apps/core/group.py:343 apps/finance/monthly.py:163
+#: apps/core/group.py:332 apps/core/group.py:342 apps/finance/monthly.py:163
 #: apps/finance/monthly.py:168 templates/base.html:67
 #: templates/finance/_tabs.html:5 templates/finance/dashboard.html:15
 #: templates/finance/expense_form.html:5 templates/finance/expenses.html:3
@@ -577,19 +577,19 @@ msgstr "Para të marra"
 msgid "Expenses"
 msgstr "Shpenzimet"
 
-#: apps/core/group.py:333 apps/core/group.py:343 apps/finance/monthly.py:163
+#: apps/core/group.py:332 apps/core/group.py:342 apps/finance/monthly.py:163
 #: apps/inventory/profit.py:99 templates/finance/dashboard.html:16
 #: templates/finance/monthly.html:26 templates/inventory/menu_profit.html:33
 msgid "Profit"
 msgstr "Fitimi"
 
-#: apps/core/group.py:334 apps/core/group.py:344 apps/finance/monthly.py:176
+#: apps/core/group.py:333 apps/core/group.py:343 apps/finance/monthly.py:176
 #: apps/finance/monthly.py:177 templates/core/settings_hub.html:79
 #: templates/finance/monthly.html:36 templates/finance/monthly.html:37
 msgid "VAT"
 msgstr "TVSH"
 
-#: apps/core/group.py:334 apps/core/group.py:344 apps/finance/models.py:270
+#: apps/core/group.py:333 apps/core/group.py:343 apps/finance/models.py:270
 #: apps/finance/models.py:313 apps/finance/tourist_tax.py:70
 #: templates/core/settings_hub.html:17 templates/core/settings_hub.html:274
 #: templates/finance/_tabs.html:9 templates/finance/tourist_tax.html:3
@@ -597,33 +597,33 @@ msgstr "TVSH"
 msgid "Tourist tax"
 msgstr "Taksa e turizmit"
 
-#: apps/core/group.py:334 apps/core/group.py:344 apps/finance/reports.py:389
+#: apps/core/group.py:333 apps/core/group.py:343 apps/finance/reports.py:389
 #: templates/finance/day_close.html:37 templates/finance/email_summary.html:38
 #: templates/finance/monthly.html:55 templates/finance/sales.html:14
 msgid "Discounts given"
 msgstr "Zbritjet e dhëna"
 
-#: apps/core/group.py:335 apps/core/group.py:345 templates/base.html:52
+#: apps/core/group.py:334 apps/core/group.py:344 templates/base.html:52
 #: templates/finance/day_close.html:24 templates/outlets/receipts.html:3
 #: templates/outlets/receipts.html:6
 msgid "Receipts"
 msgstr "Kuponat"
 
-#: apps/core/group.py:335 templates/core/dashboard.html:83
+#: apps/core/group.py:334 templates/core/dashboard.html:83
 #: templates/finance/dashboard.html:21
 msgid "Occupancy"
 msgstr "Zënia"
 
-#: apps/core/group.py:345 templates/core/restore_confirm.html:11
+#: apps/core/group.py:344 templates/core/restore_confirm.html:11
 #: templates/core/setup.html:21 templates/inventory/transfers.html:14
 msgid "Business"
 msgstr "Biznesi"
 
-#: apps/core/group.py:345
+#: apps/core/group.py:344
 msgid "Occupancy %"
 msgstr "Zënia %"
 
-#: apps/core/group.py:354 apps/finance/tourist_tax.py:78
+#: apps/core/group.py:353 apps/finance/tourist_tax.py:78
 #: templates/booking/details.html:45 templates/booking/email_guest.html:15
 #: templates/booking/email_staff.html:6 templates/booking/status.html:32
 #: templates/core/group_month.html:17 templates/finance/monthly.html:33
@@ -639,7 +639,7 @@ msgstr "Zënia %"
 msgid "Total"
 msgstr "Totali"
 
-#: apps/core/group.py:355 apps/inventory/views.py:83
+#: apps/core/group.py:354 apps/inventory/views.py:83
 #: templates/frontdesk/groups.html:13 templates/inventory/count_form.html:9
 #: templates/inventory/stock.html:27 templates/inventory/stock.html:33
 msgid "Group"
@@ -1558,10 +1558,8 @@ msgid "fature.al client id"
 msgstr "client id i fature.al"
 
 #: apps/core/models.py:382
-msgid ""
-"Starts with ft_id_. fature.al gives it to InnKeeper's users on request."
-msgstr ""
-"Fillon me ft_id_. fature.al ua jep përdoruesve të InnKeeper-it me kërkesë."
+msgid "Starts with ft_id_. Ask fature.al for it."
+msgstr "Fillon me ft_id_. Kërkojeni te fature.al."
 
 #: apps/core/models.py:384
 msgid "fature.al client secret"
@@ -2888,7 +2886,7 @@ msgstr "Kopjet automatike nuk po punojnë: %(e)s"
 msgid "%(name)s · %(day)s · sales %(total)s"
 msgstr "%(name)s · %(day)s · shitje %(total)s"
 
-#: apps/finance/tab_views.py:119 apps/finance/tabs.py:25
+#: apps/finance/tab_views.py:119 apps/finance/tabs.py:24
 #: apps/frontdesk/forms.py:191 apps/frontdesk/services.py:325
 #: apps/outlets/services.py:311
 msgid "Enter an amount."
@@ -2907,23 +2905,23 @@ msgstr "Turni filloi. Pagesat që merrni llogariten në të."
 msgid "Count the cash and enter the amount."
 msgstr "Numëroni paratë dhe shkruani shumën."
 
-#: apps/finance/tabs.py:27
+#: apps/finance/tabs.py:26
 msgid "Only a manager can give money back."
 msgstr "Vetëm menaxheri mund të kthejë para."
 
-#: apps/finance/tabs.py:80
+#: apps/finance/tabs.py:79
 msgid "You already have a shift open."
 msgstr "Keni tashmë një turn të hapur."
 
-#: apps/finance/tabs.py:83 apps/finance/tabs.py:131 apps/fiscal/views.py:101
+#: apps/finance/tabs.py:82 apps/finance/tabs.py:130 apps/fiscal/views.py:101
 msgid "Enter an amount of zero or more."
 msgstr "Shkruani një shumë zero ose më shumë."
 
-#: apps/finance/tabs.py:126
+#: apps/finance/tabs.py:125
 msgid "This shift is already closed."
 msgstr "Ky turn është mbyllur tashmë."
 
-#: apps/finance/tabs.py:128
+#: apps/finance/tabs.py:127
 msgid "Only the staff member or a manager can close this shift."
 msgstr "Vetëm vetë punonjësi ose menaxheri mund ta mbyllë këtë turn."
 

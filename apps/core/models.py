@@ -379,7 +379,7 @@ class HotelSettings(models.Model):
         _("fature.al API token"), max_length=200, blank=True, help_text=_("In fature.al: Settings → API tokens.")
     )
     fature_client_id = models.CharField(
-        _("fature.al client id"), max_length=100, blank=True, help_text=_("Starts with ft_id_. fature.al gives it to InnKeeper's users on request.")
+        _("fature.al client id"), max_length=100, blank=True, help_text=_("Starts with ft_id_. Ask fature.al for it.")
     )
     fature_client_secret = models.CharField(_("fature.al client secret"), max_length=200, blank=True, help_text=_("Starts with ft_sk_."))
     fiscal_business_unit = models.CharField(
